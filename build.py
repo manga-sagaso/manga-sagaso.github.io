@@ -78,7 +78,7 @@ def page(path, title, desc, body, rel=""):
     h = """<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{full}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
 <meta property="og:title" content="{full}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canon}">
-<meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="website"><meta property="og:image" content="{base}img/header.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{rel}style.css?v={v}">{ga}</head><body>{pr}
 <header class="top"><a class="logo" href="{rel}index.html"><b>{name}</b><small>{catch}</small></a><nav>{nav}</nav></header>
 <main>{body}</main>
@@ -87,18 +87,19 @@ def page(path, title, desc, body, rel=""):
 <script src="{rel}app.js?v={v}"></script></body></html>""".format(
         full=esc(full), desc=esc(desc), canon=canon, rel=rel, v=TODAY.replace("-", ""), ga=GA_TAG,
         pr='<p class="pr">当サイトはアフィリエイト広告（%s）を利用しています</p>' % ASPS_TXT if ADS else "",
-        name=esc(S["name"]), catch=esc(S["catch"]), nav=nav, body=body, adnote="")
+        name=esc(S["name"]), catch=esc(S["catch"]), nav=nav, body=body, adnote="ヘッダーの絵はAI（ChatGPT）で作ったオリジナルのイラストです。", base=BASE)
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(h); SITEMAP.append(canon)
 
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
 for f in ("style.css", "app.js"): shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
+os.makedirs(os.path.join(OUT, "img")); shutil.copy(os.path.join(ROOT, "assets", "header.jpg"), os.path.join(OUT, "img", "header.jpg"))  # ChatGPT で作ったヘッダー画像（2026-12-15 本人指示。文字なし・オリジナルの人物）
 
 # ---------- トップ（選んだジャンルを全部ふくむ作品だけ残す） ----------
 pick = "".join('<button type="button" class="chip pick" data-tag="%s" aria-pressed="false">%s<i>%d</i></button>' % (esc(t), esc(t), len(BY_TAG[t])) for t in TAGS)
 mixl = "".join('<a class="mixl" href="%s"><b>%s<span>×</span>%s</b><i>%d作品</i></a>' % (mix_path(a, b), esc(a), esc(b), len(ws)) for (a, b), ws in MIX[:24])
-body = """<section class="hero"><p class="kicker">{n}作品・{nt}ジャンル</p><h1>ジャンルを重ねて<br>漫画を探す</h1><p class="lead">{lead}</p></section>
+body = """<img class="hd" src="img/header.jpg" width="1400" height="695" alt="異世界・令嬢・学園ラブコメ・魔法バトル・癒やしの5つのジャンルを、漫画のコマのように並べたカラーのイラスト"><section class="hero"><p class="kicker">{n}作品・{nt}ジャンル</p><h1>ジャンルを重ねて<br>漫画を探す</h1><p class="lead">{lead}</p></section>
 <section class="finder"><h2>ジャンルを選ぶ（いくつでも）</h2><div class="chips picks">{pick}</div>
 <p class="result" aria-live="polite"><b id="cnt">{n}</b>作品が当てはまります <button type="button" id="reset" hidden>選び直す</button></p></section>
 <section><h2 id="list-h">作品一覧</h2><div class="grid" id="grid">{cards}</div><p id="none" hidden>この組み合わせの作品は、まだ載せていません。ジャンルを1つ外すと見つかります。</p></section>
