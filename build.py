@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""漫画かけ合わせナビを docs/ に書き出す。
+入力: data/site.json, data/works.json（tools_import.py が作る）, data/tags.json
+画像ファイルは持たない（表紙も載せない）。"""
+import json, os, re, html, urllib.parse, datetime, shutil, itertools
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+D = lambda n: json.load(open(os.path.join(ROOT, "data", n), encoding="utf-8"))
+S, WORKS, T = D("site.json"), D("works.json"), D("tags.json")
+SLUG = T["tag_slugs"]
+OUT = os.path.join(ROOT, "docs")
+BASE = S["site_url"].rstrip("/") + "/"
+TODAY = datetime.date.today().isoformat()
+esc = lambda s: html.escape(str(s or ""), quote=True)
+N = len(WORKS)
+
+# ---------- ジャンルの集計 ----------
+BY_TAG = {}
+for w in WORKS:
+    for t in w["tags"]: BY_TAG.setdefault(t, []).append(w)
+TAGS = sorted(BY_TAG, key=lambda t: (-len(BY_TAG[t]), list(SLUG).index(t)))
+PAIRS = {}
+for w in WORKS:
+    for a, b in itertools.combinations(sorted(w["tags"], key=lambda t: list(SLUG).index(t)), 2):
+        PAIRS.setdefault((a, b), []).append(w)
+MIX = sorted([(p, ws) for p, ws in PAIRS.items() if len(ws) >= 2], key=lambda x: (-len(x[1]), list(SLUG).index(x[0][0])))
+mix_path = lambda a, b: "mix/%s-x-%s.html" % (SLUG[a], SLUG[b])
+MIXSET = {p for p, _ in MIX}
+
+# ---------- 読める場所 ----------
+READ = [("manga.line.me", "LINEマンガ"), ("piccoma.com", "ピッコマ"), ("manga-up.com", "マンガUP!"), ("manga-bang.com", "マンガBANG"),
+        ("tonarinoyj.jp", "となりのヤングジャンプ"), ("to-corona-ex.com", "コロナEX")]
+PUB = [("kadokawa.co.jp", "KADOKAWA"), ("hifumi.co.jp", "一二三書房"), ("sbcr.jp", "SBクリエイティブ"), ("over-lap.co.jp", "オーバーラップ"),
+       ("square-enix.com", "スクウェア・エニックス"), ("hakusensha.co.jp", "白泉社"), ("shonengahosha.co.jp", "少年画報社"),
+       ("shueisha.co.jp", "集英社"), ("123hon.com", "一二三書房")]
+ADS = bool(S.get("amazon_tag") or S.get("rakuten_affiliate_id"))
+def amazon(q):
+    return "https://www.amazon.co.jp/s?k=" + urllib.parse.quote_plus(q) + "&i=digital-text" + ("&tag=" + S["amazon_tag"] if S.get("amazon_tag") else "")
+def rakuten(q):
+    s = "https://books.rakuten.co.jp/search?sitem=" + urllib.parse.quote(q) + "&g=101"
+    return "https://hb.afl.rakuten.co.jp/hgc/" + S["rakuten_affiliate_id"] + "/?pc=" + urllib.parse.quote(s, safe="") if S.get("rakuten_affiliate_id") else s
+def read_box(w):
+    read, pub, seen = [], [], set()
+    for u in w["links"]:
+        host = urllib.parse.urlparse(u).netloc
+        r = next((n for d, n in READ if host.endswith(d)), None)
+        p = next((n for d, n in PUB if host.endswith(d)), None)
+        if r and r not in seen:
+            seen.add(r); read.append('<a class="btn b-read" href="%s" target="_blank" rel="noopener">%sで読む</a>' % (esc(u), esc(r)))
+        elif p and p not in seen and "blog." not in host:
+            seen.add(p); pub.append('<a class="btn b-pub" href="%s" target="_blank" rel="noopener">%sの公式ページ</a>' % (esc(u), esc(p)))
+    rel = "nofollow sponsored noopener" if ADS else "nofollow noopener"
+    shop = ('<a class="btn b-shop" href="%s" target="_blank" rel="%s">Amazonで電子書籍を探す</a>' % (esc(amazon(w["short"])), rel) +
+            '<a class="btn b-shop" href="%s" target="_blank" rel="%s">楽天Koboで探す</a>' % (esc(rakuten(w["short"])), rel))
+    return ('<section class="read"><h2>読めるのはココ</h2><div class="btns">%s</div>'
+            '<p class="sub-h">まとめて読みたい時は</p><div class="btns">%s</div>'
+            '<p class="muted">配信の状況は変わることがあります。無料で読める話数や価格は、各ページの表示が最新です。</p></section>') % ("".join(read + pub), shop)
+
+# ---------- 部品 ----------
+def chip(t, rel="", cnt=False):
+    return '<a class="chip" href="%sgenre/%s.html">%s%s</a>' % (rel, SLUG[t], esc(t), '<i>%d</i>' % len(BY_TAG[t]) if cnt else "")
+def card(w, rel=""):
+    return ('<article class="wcard" data-tags="%s"><h3><a href="%swork/%s.html">%s</a></h3><p class="au">%s</p><p class="intro">%s</p>'
+            '<div class="chips">%s</div><a class="more" href="%swork/%s.html">読める場所を見る</a></article>') % (
+        esc("|".join(w["tags"])), rel, w["id"], esc(w["short"]), esc(w["authors"]), esc(w["intro"]),
+        "".join(chip(t, rel) for t in w["tags"]), rel, w["id"])
+
+GA = S.get("ga_measurement_id")
+GA_TAG = ('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script><script>window.dataLayer=window.dataLayer||[];'
+          'function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","%s");</script>' % (GA, GA)) if GA else ""
+SITEMAP = []
+def page(path, title, desc, body, rel=""):
+    full = title if title == S["seo_title"] else "%s｜%s" % (title, S["name"])
+    canon = BASE + path.replace("index.html", "")
+    nav = "".join('<a href="%s%s">%s</a>' % (rel, u, l) for u, l in
+                  [("index.html", "かけ合わせで探す"), ("genres.html", "ジャンル一覧"), ("about.html", "このサイトについて")])
+    h = """<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{full}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
+<meta property="og:title" content="{full}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canon}">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="{rel}style.css?v={v}">{ga}</head><body>{pr}
+<header class="top"><a class="logo" href="{rel}index.html"><b>{name}</b><small>{catch}</small></a><nav>{nav}</nav></header>
+<main>{body}</main>
+<footer><p>{name}　{catch}</p><p><a href="{rel}about.html">このサイトについて</a>・<a href="{rel}privacy.html">プライバシーポリシー</a></p>
+<p class="muted">紹介文は各作品の公式ページの内容をもとにAIで下書きし、運営者が確認しています。作品の権利は各権利者に帰属します。表紙などの画像は載せていません。</p></footer>
+<script src="{rel}app.js?v={v}"></script></body></html>""".format(
+        full=esc(full), desc=esc(desc), canon=canon, rel=rel, v=TODAY.replace("-", ""), ga=GA_TAG,
+        pr='<p class="pr">当サイトはアフィリエイト広告（Amazonアソシエイト・楽天アフィリエイト）を利用しています</p>' if ADS else "",
+        name=esc(S["name"]), catch=esc(S["catch"]), nav=nav, body=body)
+    p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w", encoding="utf-8").write(h); SITEMAP.append(canon)
+
+if os.path.exists(OUT): shutil.rmtree(OUT)
+os.makedirs(OUT)
+for f in ("style.css", "app.js"): shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
+
+# ---------- トップ（選んだジャンルを全部ふくむ作品だけ残す） ----------
+pick = "".join('<button type="button" class="chip pick" data-tag="%s" aria-pressed="false">%s<i>%d</i></button>' % (esc(t), esc(t), len(BY_TAG[t])) for t in TAGS)
+mixl = "".join('<a class="mixl" href="%s"><b>%s<span>×</span>%s</b><i>%d作品</i></a>' % (mix_path(a, b), esc(a), esc(b), len(ws)) for (a, b), ws in MIX[:24])
+body = """<section class="hero"><p class="kicker">{n}作品・{nt}ジャンル</p><h1>ジャンルを重ねて<br>漫画を探す</h1><p class="lead">{lead}</p></section>
+<section class="finder"><h2>ジャンルを選ぶ（いくつでも）</h2><div class="chips picks">{pick}</div>
+<p class="result" aria-live="polite"><b id="cnt">{n}</b>作品が当てはまります <button type="button" id="reset" hidden>選び直す</button></p></section>
+<section><h2 id="list-h">作品一覧</h2><div class="grid" id="grid">{cards}</div><p id="none" hidden>この組み合わせの作品は、まだ載せていません。ジャンルを1つ外すと見つかります。</p></section>
+<section><h2>よくあるかけ合わせ</h2><div class="mixes">{mixl}</div><p class="muted"><a href="genres.html">ジャンルとかけ合わせを全部見る</a></p></section>""".format(
+    n=N, nt=len(TAGS), lead=S["lead_html"], pick=pick, cards="".join(card(w) for w in WORKS), mixl=mixl)
+DESC = "1つの漫画に当てはまるジャンルを全部付けて、%d作品を%dジャンルで整理。異世界×転生、令嬢×婚約破棄など、ジャンルを重ねて読みたい一作を探せます。" % (N, len(TAGS))
+page("index.html", S["seo_title"], DESC, body)
+
+# ---------- ジャンル一覧 ----------
+body = '<section class="hero s"><h1>ジャンル一覧</h1><p class="lead">%dジャンルと、2作品以上あるかけ合わせ%d組を並べました。気になる言葉はありますか？</p></section>' % (len(TAGS), len(MIX))
+body += '<section><h2>ジャンル</h2><div class="chips">%s</div></section>' % "".join(chip(t, cnt=True) for t in TAGS)
+body += '<section><h2>かけ合わせ</h2><div class="mixes">%s</div></section>' % "".join(
+    '<a class="mixl" href="%s"><b>%s<span>×</span>%s</b><i>%d作品</i></a>' % (mix_path(a, b), esc(a), esc(b), len(ws)) for (a, b), ws in MIX)
+page("genres.html", "漫画のジャンル一覧とかけ合わせ", "漫画を%dジャンルと%d組のかけ合わせで整理。作品数つきで、読みたいジャンルのページへ進めます。" % (len(TAGS), len(MIX)), body)
+
+# ---------- ジャンルごとのページ ----------
+for t in TAGS:
+    ws = BY_TAG[t]
+    rel_mix = [(p, x) for p, x in MIX if t in p]
+    body = '<p class="crumb"><a href="../index.html">トップ</a> › <a href="../genres.html">ジャンル一覧</a> › %s</p>' % esc(t)
+    body += '<section class="hero s"><p class="kicker">%d作品</p><h1>「%s」の漫画</h1><p class="lead">「%s」が当てはまる漫画を%d作品、ほかのジャンルと一緒に並べました。もう1つ重ねるなら、どのジャンルにしますか？</p></section>' % (len(ws), esc(t), esc(t), len(ws))
+    if rel_mix:
+        body += '<section><h2>「%s」とのかけ合わせ</h2><div class="mixes">%s</div></section>' % (esc(t), "".join(
+            '<a class="mixl" href="../%s"><b>%s<span>×</span>%s</b><i>%d作品</i></a>' % (mix_path(a, b), esc(a), esc(b), len(x)) for (a, b), x in rel_mix))
+    body += '<section><h2>作品</h2><div class="grid">%s</div></section>' % "".join(card(w, "../") for w in ws)
+    page("genre/%s.html" % SLUG[t], "「%s」の漫画 %d作品" % (t, len(ws)),
+         "「%s」が当てはまる漫画%d作品を、あらすじと読める場所つきで紹介。%s" % (t, len(ws), "、".join(w["short"] for w in ws[:3])[:60]), body, "../")
+
+# ---------- かけ合わせのページ ----------
+for (a, b), ws in MIX:
+    body = '<p class="crumb"><a href="../index.html">トップ</a> › <a href="../genres.html">ジャンル一覧</a> › %s×%s</p>' % (esc(a), esc(b))
+    body += ('<section class="hero s"><p class="kicker">%d作品</p><h1>「%s」×「%s」の漫画</h1><p class="lead">「%s」と「%s」の両方が当てはまる漫画は%d作品です。あらすじを読んで、気になる一作は見つかりそうですか？</p>'
+             '<div class="chips">%s%s</div></section>') % (len(ws), esc(a), esc(b), esc(a), esc(b), len(ws), chip(a, "../", True), chip(b, "../", True))
+    body += '<section><h2>作品</h2><div class="grid">%s</div></section>' % "".join(card(w, "../") for w in ws)
+    page(mix_path(a, b), "「%s×%s」の漫画 %d作品" % (a, b, len(ws)),
+         "「%s」と「%s」の両方が当てはまる漫画%d作品を、あらすじと読める場所つきで紹介。%s" % (a, b, len(ws), "、".join(w["short"] for w in ws[:3])[:60]), body, "../")
+
+# ---------- 作品ページ ----------
+for w in WORKS:
+    sim = sorted([(len(set(w["tags"]) & set(o["tags"])), o) for o in WORKS if o is not w], key=lambda x: -x[0])
+    sim = [o for n_, o in sim if n_ >= 2][:4]
+    mixes = [(a, b) for a, b in itertools.combinations(sorted(w["tags"], key=lambda t: list(SLUG).index(t)), 2) if (a, b) in MIXSET]
+    body = '<p class="crumb"><a href="../index.html">トップ</a> › %s</p>' % esc(w["short"])
+    body += '<article class="work"><h1>%s</h1>%s<p class="au">%s</p><div class="chips">%s</div><h2>どんな話？</h2><p class="intro big">%s</p></article>' % (
+        esc(w["short"]), '<p class="full">%s</p>' % esc(w["title"]) if w["title"] != w["short"] else "", esc(w["authors"]),
+        "".join(chip(t, "../") for t in w["tags"]), esc(w["intro"]))
+    body += read_box(w)
+    if mixes:
+        body += '<section><h2>この作品のかけ合わせ</h2><div class="mixes">%s</div></section>' % "".join(
+            '<a class="mixl" href="../%s"><b>%s<span>×</span>%s</b><i>%d作品</i></a>' % (mix_path(a, b), esc(a), esc(b), len(PAIRS[(a, b)])) for a, b in mixes)
+    if sim:
+        body += '<section><h2>ジャンルが近い作品</h2><div class="grid">%s</div></section>' % "".join(card(o, "../") for o in sim)
+    page("work/%s.html" % w["id"], "%s｜ジャンルと読める場所" % w["short"][:32],
+         ("%s（%s）。%s" % (w["short"][:30], "・".join(w["tags"][:5]), w["intro"]))[:120], body, "../")
+
+# ---------- このサイトについて・プライバシー ----------
+page("about.html", "このサイトについて", "漫画かけ合わせナビの作り方と、紹介文・ジャンルの付け方について。",
+     '<section class="hero s"><h1>このサイトについて</h1></section><section class="prose">%s</section>' % S["about_html"])
+ad_txt = ("<h2>広告について</h2><p>当サイトは、Amazonアソシエイト・楽天アフィリエイトのプログラムに参加しています。リンクを経由して商品が購入されると、運営者に紹介料が入ることがあります。Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。</p>"
+          if ADS else "<h2>外部リンクについて</h2><p>各作品のページには、公式の配信ページ・出版社のページと、電子書籍の検索ページへのリンクがあります。</p>")
+page("privacy.html", "プライバシーポリシー", "漫画かけ合わせナビのアクセス解析と外部リンクについて。",
+     '<section class="hero s"><h1>プライバシーポリシー</h1></section><section class="prose"><h2>アクセス解析</h2><p>当サイトは、利用状況を知るために Google アナリティクスを使っています。Cookie を使ってデータを集めますが、個人を特定する情報は含みません。ブラウザの設定で Cookie を無効にできます。</p>%s<h2>内容について</h2><p>配信の状況や価格は変わることがあります。最新の情報は、リンク先の各ページの表示をご確認ください。</p></section>' % ad_txt)
+
+open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>'
+    % "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (u, TODAY) for u in SITEMAP))
+open(os.path.join(OUT, ".nojekyll"), "w").write("")
+print("built", len(SITEMAP), "pages:", N, "works /", len(TAGS), "genres /", len(MIX), "mixes")
+
+# ---------- スクロールで現れる動き（サイトごとに種類を変える決まり。このサイトは koma＝コマが置かれる動き） ----------
+FX_CSS = {"koma": ".fx{opacity:0;transform:translate(-10px,14px) rotate(-1.2deg)}.fx.fx-in{opacity:1;transform:none;transition:opacity .35s ease,transform .5s cubic-bezier(.2,1.3,.4,1)}"}
+def fx_snippet(variant, sel, step=60):
+    return ('<style id="fx-css">@media (prefers-reduced-motion:no-preference){%s}</style>'
+            '<script id="fx-js">(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
+            'var L=[].slice.call(document.querySelectorAll(%s));if(!L.length)return;L.forEach(function(el){el.classList.add("fx")});'
+            'function chk(){var h=window.innerHeight||document.documentElement.clientHeight;if(!h)return;var n=0;'
+            'L=L.filter(function(t){if(t.getBoundingClientRect().top<h*.94){t.style.transitionDelay=Math.min(n++,6)*%d+"ms";t.classList.add("fx-in");'
+            'setTimeout(function(){t.style.transitionDelay=""},1600);return false}return true});'
+            'if(!L.length){removeEventListener("scroll",chk);removeEventListener("resize",chk)}}'
+            'addEventListener("scroll",chk,{passive:true});addEventListener("resize",chk);addEventListener("load",chk);setTimeout(chk,60);setTimeout(chk,800)})()</script>') % (FX_CSS[variant], json.dumps(sel), step)
+def fx_inject(out_dir, variant, sel):
+    snip = fx_snippet(variant, sel); n = 0
+    for root, _, files in os.walk(out_dir):
+        for f in files:
+            if not f.endswith(".html"): continue
+            p = os.path.join(root, f); s = open(p, encoding="utf-8").read()
+            if "</body>" not in s: continue
+            s = re.sub(r'<style id="fx-css">.*?</script>', "", s, flags=re.S)
+            open(p, "w", encoding="utf-8").write(s.replace("</body>", snip + "</body>", 1)); n += 1
+    print("fx:", variant, n, "pages")
+fx_inject(OUT, "koma", "main .wcard, main .mixl, main .read, main h2")
