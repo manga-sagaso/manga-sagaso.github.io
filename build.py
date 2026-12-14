@@ -34,6 +34,7 @@ PUB = [("kadokawa.co.jp", "KADOKAWA"), ("hifumi.co.jp", "一二三書房"), ("sb
        ("square-enix.com", "スクウェア・エニックス"), ("hakusensha.co.jp", "白泉社"), ("shonengahosha.co.jp", "少年画報社"),
        ("shueisha.co.jp", "集英社"), ("123hon.com", "一二三書房")]
 ADS = bool(S.get("amazon_tag") or S.get("rakuten_affiliate_id"))
+ASPS_TXT = "・".join(n for k, n in (("amazon_tag", "Amazonアソシエイト"), ("rakuten_affiliate_id", "楽天アフィリエイト")) if S.get(k))
 def amazon(q):
     return "https://www.amazon.co.jp/s?k=" + urllib.parse.quote_plus(q) + "&i=digital-text" + ("&tag=" + S["amazon_tag"] if S.get("amazon_tag") else "")
 def rakuten(q):
@@ -49,9 +50,9 @@ def read_box(w):
             seen.add(r); read.append('<a class="btn b-read" href="%s" target="_blank" rel="noopener">%sで読む</a>' % (esc(u), esc(r)))
         elif p and p not in seen and "blog." not in host:
             seen.add(p); pub.append('<a class="btn b-pub" href="%s" target="_blank" rel="noopener">%sの公式ページ</a>' % (esc(u), esc(p)))
-    rel = "nofollow sponsored noopener" if ADS else "nofollow noopener"
-    shop = ('<a class="btn b-shop" href="%s" target="_blank" rel="%s">Amazonで電子書籍を探す</a>' % (esc(amazon(w["short"])), rel) +
-            '<a class="btn b-shop" href="%s" target="_blank" rel="%s">楽天Koboで探す</a>' % (esc(rakuten(w["short"])), rel))
+    rel = lambda on: "nofollow sponsored noopener" if on else "nofollow noopener"
+    shop = ('<a class="btn b-shop" href="%s" target="_blank" rel="%s">Amazonで電子書籍を探す</a>' % (esc(amazon(w["short"])), rel(S.get("amazon_tag"))) +
+            '<a class="btn b-shop" href="%s" target="_blank" rel="%s">楽天Koboで探す</a>' % (esc(rakuten(w["short"])), rel(S.get("rakuten_affiliate_id"))))
     return ('<section class="read"><h2>読めるのはココ</h2><div class="btns">%s</div>'
             '<p class="sub-h">まとめて読みたい時は</p><div class="btns">%s</div>'
             '<p class="muted">配信の状況は変わることがあります。無料で読める話数や価格は、各ページの表示が最新です。</p></section>') % ("".join(read + pub), shop)
@@ -82,11 +83,11 @@ def page(path, title, desc, body, rel=""):
 <header class="top"><a class="logo" href="{rel}index.html"><b>{name}</b><small>{catch}</small></a><nav>{nav}</nav></header>
 <main>{body}</main>
 <footer><p>{name}　{catch}</p><p><a href="{rel}about.html">このサイトについて</a>・<a href="{rel}privacy.html">プライバシーポリシー</a></p>
-<p class="muted">紹介文は各作品の公式ページの内容をもとにAIで下書きし、運営者が確認しています。作品の権利は各権利者に帰属します。表紙などの画像は載せていません。</p></footer>
+<p class="muted">{adnote}紹介文は各作品の公式ページの内容をもとにAIで下書きし、運営者が確認しています。作品の権利は各権利者に帰属します。表紙などの画像は載せていません。</p></footer>
 <script src="{rel}app.js?v={v}"></script></body></html>""".format(
         full=esc(full), desc=esc(desc), canon=canon, rel=rel, v=TODAY.replace("-", ""), ga=GA_TAG,
-        pr='<p class="pr">当サイトはアフィリエイト広告（Amazonアソシエイト・楽天アフィリエイト）を利用しています</p>' if ADS else "",
-        name=esc(S["name"]), catch=esc(S["catch"]), nav=nav, body=body)
+        pr='<p class="pr">当サイトはアフィリエイト広告（%s）を利用しています</p>' % ASPS_TXT if ADS else "",
+        name=esc(S["name"]), catch=esc(S["catch"]), nav=nav, body=body, adnote="")
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(h); SITEMAP.append(canon)
 
@@ -156,7 +157,7 @@ for w in WORKS:
 # ---------- このサイトについて・プライバシー ----------
 page("about.html", "このサイトについて", "漫画かけ合わせナビの作り方と、紹介文・ジャンルの付け方について。",
      '<section class="hero s"><h1>このサイトについて</h1></section><section class="prose">%s</section>' % S["about_html"])
-ad_txt = ("<h2>広告について</h2><p>当サイトは、Amazonアソシエイト・楽天アフィリエイトのプログラムに参加しています。リンクを経由して商品が購入されると、運営者に紹介料が入ることがあります。Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。</p>"
+ad_txt = ("<h2>広告について</h2><p>当サイトは、%s のプログラムに参加しています。リンクを経由して商品が購入されると、運営者に紹介料が入ることがあります。%s</p>" % (ASPS_TXT, "Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。" if S.get("amazon_tag") else "")
           if ADS else "<h2>外部リンクについて</h2><p>各作品のページには、公式の配信ページ・出版社のページと、電子書籍の検索ページへのリンクがあります。</p>")
 page("privacy.html", "プライバシーポリシー", "漫画かけ合わせナビのアクセス解析と外部リンクについて。",
      '<section class="hero s"><h1>プライバシーポリシー</h1></section><section class="prose"><h2>アクセス解析</h2><p>当サイトは、利用状況を知るために Google アナリティクスを使っています。Cookie を使ってデータを集めますが、個人を特定する情報は含みません。ブラウザの設定で Cookie を無効にできます。</p>%s<h2>内容について</h2><p>配信の状況や価格は変わることがあります。最新の情報は、リンク先の各ページの表示をご確認ください。</p></section>' % ad_txt)
