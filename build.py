@@ -29,10 +29,15 @@ MIXSET = {p for p, _ in MIX}
 
 # ---------- 読める場所 ----------
 READ = [("manga.line.me", "LINEマンガ"), ("piccoma.com", "ピッコマ"), ("manga-up.com", "マンガUP!"), ("manga-bang.com", "マンガBANG"),
-        ("tonarinoyj.jp", "となりのヤングジャンプ"), ("to-corona-ex.com", "コロナEX")]
+        ("tonarinoyj.jp", "となりのヤングジャンプ"), ("to-corona-ex.com", "コロナEX"),
+        ("comic-walker.com", "カドコミ"), ("magcomi.com", "マグコミ"), ("firecross.jp", "ファイアCROSS"), ("comicpash.jp", "コミックPASH!"),
+        ("championcross.jp", "チャンピオンクロス"), ("youngchampion.jp", "ヤングチャンピオン"), ("mangahot.jp", "マンガほっと"), ("ganganonline.com", "ガンガンONLINE"),
+        ("comic-gardo.com", "コミックガルド"), ("gaugau.futabanet.jp", "がうがうモンスター"), ("comic-earthstar.com", "コミック アース・スター"),
+        ("manga-park.com", "マンガPark"), ("novema.jp", "ノベマ!"), ("berrys-cafe.jp", "Berry's Cafe")]
 PUB = [("kadokawa.co.jp", "KADOKAWA"), ("hifumi.co.jp", "一二三書房"), ("sbcr.jp", "SBクリエイティブ"), ("over-lap.co.jp", "オーバーラップ"),
        ("square-enix.com", "スクウェア・エニックス"), ("hakusensha.co.jp", "白泉社"), ("shonengahosha.co.jp", "少年画報社"),
-       ("shueisha.co.jp", "集英社"), ("123hon.com", "一二三書房")]
+       ("shueisha.co.jp", "集英社"), ("123hon.com", "一二三書房"), ("kodansha.co.jp", "講談社"), ("sorajima.jp", "ソラジマ"), ("bunkasha.co.jp", "ぶんか社"),
+       ("e-comi.shogakukan.co.jp", "小学館"), ("shonenjump.com", "少年ジャンプ"), ("takeshobo.co.jp", "竹書房"), ("shonenmagazine.com", "週刊少年マガジン")]
 ADS = bool(S.get("amazon_tag") or S.get("rakuten_affiliate_id"))
 ASPS_TXT = "・".join(n for k, n in (("amazon_tag", "Amazonアソシエイト"), ("rakuten_affiliate_id", "楽天アフィリエイト")) if S.get(k))
 def amazon(q):
@@ -87,14 +92,14 @@ def page(path, title, desc, body, rel=""):
 <script src="{rel}app.js?v={v}"></script></body></html>""".format(
         full=esc(full), desc=esc(desc), canon=canon, rel=rel, v=TODAY.replace("-", ""), ga=GA_TAG,
         pr='<p class="pr">当サイトはアフィリエイト広告（%s）を利用しています</p>' % ASPS_TXT if ADS else "",
-        name=esc(S["name"]), catch=esc(S["catch"]), nav=nav, body=body, adnote="ヘッダーの絵はAI（ChatGPT）で作ったオリジナルのイラストです。", base=BASE)
+        name=esc(S["name"]), catch=esc(S["catch"]), nav=nav, body=body, adnote="ヘッダーとジャンルの絵はAI（ChatGPT）で作ったオリジナルのイラストです。", base=BASE)
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(h); SITEMAP.append(canon)
 
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
 for f in ("style.css", "app.js"): shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
-os.makedirs(os.path.join(OUT, "img")); shutil.copy(os.path.join(ROOT, "assets", "header.jpg"), os.path.join(OUT, "img", "header.jpg"))  # ChatGPT で作ったヘッダー画像（2026-12-15 本人指示。文字なし・オリジナルの人物）
+os.makedirs(os.path.join(OUT, "img")); shutil.copy(os.path.join(ROOT, "assets", "header.jpg"), os.path.join(OUT, "img", "header.jpg")); shutil.copy(os.path.join(ROOT, "assets", "genres-header.jpg"), os.path.join(OUT, "img", "genres-header.jpg"))  # ChatGPT で作ったヘッダー画像（2026-12-15 本人指示。文字なし・オリジナルの人物）
 
 # ---------- トップ（選んだジャンルを全部ふくむ作品だけ残す） ----------
 pick = "".join('<button type="button" class="chip pick" data-tag="%s" aria-pressed="false">%s<i>%d</i></button>' % (esc(t), esc(t), len(BY_TAG[t])) for t in TAGS)
@@ -109,8 +114,19 @@ DESC = "1つの漫画に当てはまるジャンルを全部付けて、%d作品
 page("index.html", S["seo_title"], DESC, body)
 
 # ---------- ジャンル一覧 ----------
-body = '<section class="hero s"><h1>ジャンル一覧</h1><p class="lead">%dジャンルと、2作品以上あるかけ合わせ%d組を並べました。気になる言葉はありますか？</p></section>' % (len(TAGS), len(MIX))
-body += '<section><h2>ジャンル</h2><div class="chips">%s</div></section>' % "".join(chip(t, cnt=True) for t in TAGS)
+# ジャンルごとの小さな絵（ChatGPT で作った 9 マスの絵を切り分けたもの。assets/genre/<slug>.jpg がある分だけ絵つきカードにする）
+GDIR = os.path.join(ROOT, "assets", "genre")
+GIMG = {t for t in TAGS if os.path.exists(os.path.join(GDIR, SLUG[t] + ".jpg"))}
+if GIMG:
+    os.makedirs(os.path.join(OUT, "img", "genre"))
+    for t in GIMG: shutil.copy(os.path.join(GDIR, SLUG[t] + ".jpg"), os.path.join(OUT, "img", "genre", SLUG[t] + ".jpg"))
+def gcard(t):
+    return ('<a class="gcard" href="genre/%s.html"><img src="img/genre/%s.jpg" width="320" height="320" loading="lazy" alt="%sのイメージの絵"><b>%s</b><i>%d作品</i></a>'
+            % (SLUG[t], SLUG[t], esc(t), esc(t), len(BY_TAG[t])))
+body = '<img class="hd" src="img/genres-header.jpg" width="1400" height="693" alt="剣と盾・王冠・魔法の杖・ドラゴン・手紙・通学かばんなど、ジャンルごとの小物が並ぶ本棚を見上げる二人のカラーのイラスト"><section class="hero s"><h1>ジャンル一覧</h1><p class="lead">%dジャンルと、2作品以上あるかけ合わせ%d組を並べました。気になる言葉はありますか？</p></section>' % (len(TAGS), len(MIX))
+rest = [t for t in TAGS if t not in GIMG]
+body += '<section><h2>ジャンル</h2>%s%s</section>' % ('<div class="ggrid">%s</div>' % "".join(gcard(t) for t in TAGS if t in GIMG) if GIMG else "",
+                                                   '<div class="chips">%s</div>' % "".join(chip(t, cnt=True) for t in rest) if rest else "")
 body += '<section><h2>かけ合わせ</h2><div class="mixes">%s</div></section>' % "".join(
     '<a class="mixl" href="%s"><b>%s<span>×</span>%s</b><i>%d作品</i></a>' % (mix_path(a, b), esc(a), esc(b), len(ws)) for (a, b), ws in MIX)
 page("genres.html", "漫画のジャンル一覧とかけ合わせ", "漫画を%dジャンルと%d組のかけ合わせで整理。作品数つきで、読みたいジャンルのページへ進めます。" % (len(TAGS), len(MIX)), body)

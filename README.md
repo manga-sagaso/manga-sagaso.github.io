@@ -12,3 +12,9 @@ https://manga-sagaso.github.io/
 ## 決まり
 - 表紙などの画像は載せない
 - 広告の ID（`data/site.json` の amazon_tag・rakuten_affiliate_id）が空の間は、ふつうの検索リンクとして出る
+
+## ジャンルの絵（2026-12-15）
+- ジャンル一覧の上の絵は `assets/genres-header.jpg`、ジャンルごとの絵は `assets/genre/<slug>.jpg`（320×320）
+- ChatGPT で 3×3 マスの絵（文字なし）を作り、`python3 tools_slice.py <画像> <ジャンル9個>` で切り分ける
+- 新しいジャンルを足したら `data/tags.json` の tag_slugs に足し、絵も作る（絵が無いジャンルは文字だけのボタンで出る）
+- 文字っぽい模様や印が入ったマスは、塗って消してから使う
