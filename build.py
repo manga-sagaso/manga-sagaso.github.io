@@ -43,10 +43,10 @@ READ = [("manga.line.me", "LINEマンガ"), ("piccoma.com", "ピッコマ"), ("m
         ("comic-walker.com", "カドコミ"), ("magcomi.com", "マグコミ"), ("firecross.jp", "ファイアCROSS"), ("comicpash.jp", "コミックPASH!"),
         ("championcross.jp", "チャンピオンクロス"), ("youngchampion.jp", "ヤングチャンピオン"), ("mangahot.jp", "マンガほっと"), ("ganganonline.com", "ガンガンONLINE"),
         ("comic-gardo.com", "コミックガルド"), ("gaugau.futabanet.jp", "がうがうモンスター"), ("comic-earthstar.com", "コミック アース・スター"),
-        ("manga-park.com", "マンガPark"), ("novema.jp", "ノベマ!"), ("berrys-cafe.jp", "Berry's Cafe")]
+        ("shonenjumpplus.com", "少年ジャンプ+"), ("alphapolis.co.jp", "アルファポリス"), ("manga-park.com", "マンガPark"), ("novema.jp", "ノベマ!"), ("berrys-cafe.jp", "Berry's Cafe")]
 PUB = [("kadokawa.co.jp", "KADOKAWA"), ("hifumi.co.jp", "一二三書房"), ("sbcr.jp", "SBクリエイティブ"), ("over-lap.co.jp", "オーバーラップ"),
        ("square-enix.com", "スクウェア・エニックス"), ("hakusensha.co.jp", "白泉社"), ("shonengahosha.co.jp", "少年画報社"),
-       ("shueisha.co.jp", "集英社"), ("123hon.com", "一二三書房"), ("kodansha.co.jp", "講談社"), ("sorajima.jp", "ソラジマ"), ("bunkasha.co.jp", "ぶんか社"),
+       ("shueisha.co.jp", "集英社"), ("123hon.com", "一二三書房"), ("akitashoten.co.jp", "秋田書店"), ("kodansha.co.jp", "講談社"), ("sorajima.jp", "ソラジマ"), ("bunkasha.co.jp", "ぶんか社"),
        ("e-comi.shogakukan.co.jp", "小学館"), ("shonenjump.com", "少年ジャンプ"), ("takeshobo.co.jp", "竹書房"), ("shonenmagazine.com", "週刊少年マガジン")]
 ADS = bool(S.get("amazon_tag") or S.get("rakuten_affiliate_id"))
 ASPS_TXT = "・".join(n for k, n in (("amazon_tag", "Amazonアソシエイト"), ("rakuten_affiliate_id", "楽天アフィリエイト")) if S.get(k))
