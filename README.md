@@ -1,5 +1,5 @@
 # 漫画かけ合わせナビ
-https://masabee1029.github.io/manga-genre-navi/
+https://manga-sagaso.github.io/
 
 1 つの漫画に当てはまるジャンルを全部付け、ジャンルごと・かけ合わせごとのページを作るサイト。
 

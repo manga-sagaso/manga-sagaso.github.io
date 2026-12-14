@@ -163,6 +163,7 @@ page("privacy.html", "プライバシーポリシー", "漫画かけ合わせナ
 
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>'
     % "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (u, TODAY) for u in SITEMAP))
+open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE)
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
 print("built", len(SITEMAP), "pages:", N, "works /", len(TAGS), "genres /", len(MIX), "mixes")
 

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manga-sagaso.github.io/sitemap.xml
