@@ -19,13 +19,23 @@ BY_TAG = {}
 for w in WORKS:
     for t in w["tags"]: BY_TAG.setdefault(t, []).append(w)
 TAGS = sorted(BY_TAG, key=lambda t: (-len(BY_TAG[t]), list(SLUG).index(t)))
-PAIRS = {}
+# かけ合わせは 2〜4 個（2026-12-15 本人指示「掛け合わせは2個だけじゃない。3個や4個もある」）。
+# ページにする条件: 2 個は 2 作品以上、3 個・4 個は 3 作品以上（中身の薄いページを増やさないため）
+TORDER = {t: i for i, t in enumerate(SLUG)}
+MIN_WORKS = {2: 2, 3: 3, 4: 3}
+COMBO = {}
 for w in WORKS:
-    for a, b in itertools.combinations(sorted(w["tags"], key=lambda t: list(SLUG).index(t)), 2):
-        PAIRS.setdefault((a, b), []).append(w)
-MIX = sorted([(p, ws) for p, ws in PAIRS.items() if len(ws) >= 2], key=lambda x: (-len(x[1]), list(SLUG).index(x[0][0])))
-mix_path = lambda a, b: "mix/%s-x-%s.html" % (SLUG[a], SLUG[b])
-MIXSET = {p for p, _ in MIX}
+    ts = sorted(w["tags"], key=TORDER.get)
+    for k in MIN_WORKS:
+        for p in itertools.combinations(ts, k): COMBO.setdefault(p, []).append(w)
+MIXK = {k: sorted([(p, ws) for p, ws in COMBO.items() if len(p) == k and len(ws) >= MIN_WORKS[k]], key=lambda x: (-len(x[1]), [TORDER[t] for t in x[0]])) for k in MIN_WORKS}
+MIX = MIXK[2]
+ALLMIX = MIXK[2] + MIXK[3] + MIXK[4]
+MIXSET = {p for p, _ in ALLMIX}
+mix_path = lambda *p: "mix/%s.html" % "-x-".join(SLUG[t] for t in p)
+def mixlink(p, rel=""):
+    return '<a class="mixl" href="%s%s"><b>%s</b><i>%d作品</i></a>' % (rel, mix_path(*p), "<span>×</span>".join(esc(t) for t in p), len(COMBO[p]))
+KNAME = {2: "2つ", 3: "3つ", 4: "4つ"}
 
 # ---------- 読める場所 ----------
 READ = [("manga.line.me", "LINEマンガ"), ("piccoma.com", "ピッコマ"), ("manga-up.com", "マンガUP!"), ("manga-bang.com", "マンガBANG"),
@@ -103,7 +113,7 @@ os.makedirs(os.path.join(OUT, "img")); shutil.copy(os.path.join(ROOT, "assets", 
 
 # ---------- トップ（選んだジャンルを全部ふくむ作品だけ残す） ----------
 pick = "".join('<button type="button" class="chip pick" data-tag="%s" aria-pressed="false">%s<i>%d</i></button>' % (esc(t), esc(t), len(BY_TAG[t])) for t in TAGS)
-mixl = "".join('<a class="mixl" href="%s"><b>%s<span>×</span>%s</b><i>%d作品</i></a>' % (mix_path(a, b), esc(a), esc(b), len(ws)) for (a, b), ws in MIX[:24])
+mixl = "".join(mixlink(p) for p, ws in MIXK[2][:18]) + "".join(mixlink(p) for p, ws in MIXK[3][:9]) + "".join(mixlink(p) for p, ws in MIXK[4][:6])
 body = """<img class="hd" src="img/header.jpg" width="1400" height="695" alt="異世界・令嬢・学園ラブコメ・魔法バトル・癒やしの5つのジャンルを、漫画のコマのように並べたカラーのイラスト"><section class="hero"><p class="kicker">{n}作品・{nt}ジャンル</p><h1>ジャンルを重ねて<br>漫画を探す</h1><p class="lead">{lead}</p></section>
 <section class="finder"><h2>ジャンルを選ぶ（いくつでも）</h2><div class="chips picks">{pick}</div>
 <p class="result" aria-live="polite"><b id="cnt">{n}</b>作品が当てはまります <button type="button" id="reset" hidden>選び直す</button></p></section>
@@ -123,41 +133,53 @@ if GIMG:
 def gcard(t):
     return ('<a class="gcard" href="genre/%s.html"><img src="img/genre/%s.jpg" width="320" height="320" loading="lazy" alt="%sのイメージの絵"><b>%s</b><i>%d作品</i></a>'
             % (SLUG[t], SLUG[t], esc(t), esc(t), len(BY_TAG[t])))
-body = '<img class="hd" src="img/genres-header.jpg" width="1400" height="693" alt="剣と盾・王冠・魔法の杖・ドラゴン・手紙・通学かばんなど、ジャンルごとの小物が並ぶ本棚を見上げる二人のカラーのイラスト"><section class="hero s"><h1>ジャンル一覧</h1><p class="lead">%dジャンルと、2作品以上あるかけ合わせ%d組を並べました。気になる言葉はありますか？</p></section>' % (len(TAGS), len(MIX))
+NMIX = len(ALLMIX)
+body = '<img class="hd" src="img/genres-header.jpg" width="1400" height="693" alt="剣と盾・王冠・魔法の杖・ドラゴン・手紙・通学かばんなど、ジャンルごとの小物が並ぶ本棚を見上げる二人のカラーのイラスト"><section class="hero s"><h1>ジャンル一覧</h1><p class="lead">%dジャンルと、2つ・3つ・4つのかけ合わせ%d組を並べました。気になる言葉はありますか？</p></section>' % (len(TAGS), NMIX)
 rest = [t for t in TAGS if t not in GIMG]
 body += '<section><h2>ジャンル</h2>%s%s</section>' % ('<div class="ggrid">%s</div>' % "".join(gcard(t) for t in TAGS if t in GIMG) if GIMG else "",
                                                    '<div class="chips">%s</div>' % "".join(chip(t, cnt=True) for t in rest) if rest else "")
-body += '<section><h2>かけ合わせ</h2><div class="mixes">%s</div></section>' % "".join(
-    '<a class="mixl" href="%s"><b>%s<span>×</span>%s</b><i>%d作品</i></a>' % (mix_path(a, b), esc(a), esc(b), len(ws)) for (a, b), ws in MIX)
-page("genres.html", "漫画のジャンル一覧とかけ合わせ", "漫画を%dジャンルと%d組のかけ合わせで整理。作品数つきで、読みたいジャンルのページへ進めます。" % (len(TAGS), len(MIX)), body)
+for k in MIXK:
+    if MIXK[k]: body += '<section><h2>%sのかけ合わせ（%d組）</h2><div class="mixes">%s</div></section>' % (KNAME[k], len(MIXK[k]), "".join(mixlink(p) for p, ws in MIXK[k]))
+page("genres.html", "漫画のジャンル一覧とかけ合わせ", "漫画を%dジャンルと、2〜4ジャンルのかけ合わせ%d組で整理。作品数つきで、読みたいジャンルのページへ進めます。" % (len(TAGS), NMIX), body)
 
 # ---------- ジャンルごとのページ ----------
 for t in TAGS:
     ws = BY_TAG[t]
     rel_mix = [(p, x) for p, x in MIX if t in p]
+    rel_more = [(p, x) for k in (3, 4) for p, x in MIXK[k] if t in p][:24]
     body = '<p class="crumb"><a href="../index.html">トップ</a> › <a href="../genres.html">ジャンル一覧</a> › %s</p>' % esc(t)
     body += '<section class="hero s"><p class="kicker">%d作品</p><h1>「%s」の漫画</h1><p class="lead">「%s」が当てはまる漫画を%d作品、ほかのジャンルと一緒に並べました。もう1つ重ねるなら、どのジャンルにしますか？</p></section>' % (len(ws), esc(t), esc(t), len(ws))
     if rel_mix:
         body += '<section><h2>「%s」とのかけ合わせ</h2><div class="mixes">%s</div></section>' % (esc(t), "".join(
-            '<a class="mixl" href="../%s"><b>%s<span>×</span>%s</b><i>%d作品</i></a>' % (mix_path(a, b), esc(a), esc(b), len(x)) for (a, b), x in rel_mix))
+            mixlink(p, "../") for p, x in rel_mix))
+    if rel_more:
+        body += '<section><h2>「%s」をふくむ3つ・4つのかけ合わせ</h2><div class="mixes">%s</div></section>' % (esc(t), "".join(mixlink(p, "../") for p, x in rel_more))
     body += '<section><h2>作品</h2><div class="grid">%s</div></section>' % "".join(card(w, "../") for w in ws)
     page("genre/%s.html" % SLUG[t], "「%s」の漫画 %d作品" % (t, len(ws)),
          "「%s」が当てはまる漫画%d作品を、あらすじと読める場所つきで紹介。%s" % (t, len(ws), "、".join(w["short"] for w in ws[:3])[:60]), body, "../")
 
 # ---------- かけ合わせのページ ----------
-for (a, b), ws in MIX:
-    body = '<p class="crumb"><a href="../index.html">トップ</a> › <a href="../genres.html">ジャンル一覧</a> › %s×%s</p>' % (esc(a), esc(b))
-    body += ('<section class="hero s"><p class="kicker">%d作品</p><h1>「%s」×「%s」の漫画</h1><p class="lead">「%s」と「%s」の両方が当てはまる漫画は%d作品です。あらすじを読んで、気になる一作は見つかりそうですか？</p>'
-             '<div class="chips">%s%s</div></section>') % (len(ws), esc(a), esc(b), esc(a), esc(b), len(ws), chip(a, "../", True), chip(b, "../", True))
+for p, ws in ALLMIX:
+    k = len(p); name = "×".join(p); q = "」×「".join(esc(t) for t in p)
+    body = '<p class="crumb"><a href="../index.html">トップ</a> › <a href="../genres.html">ジャンル一覧</a> › %s</p>' % esc(name)
+    body += ('<section class="hero s"><p class="kicker">%d作品</p><h1>「%s」の漫画</h1><p class="lead">%s%sが当てはまる漫画は%d作品です。あらすじを読んで、気になる一作は見つかりそうですか？</p>'
+             '<div class="chips">%s</div></section>') % (len(ws), q, "と".join("「%s」" % esc(t) for t in p), "の両方" if k == 2 else "の%sすべて" % KNAME[k],
+                                                        len(ws), "".join(chip(t, "../", True) for t in p))
     body += '<section><h2>作品</h2><div class="grid">%s</div></section>' % "".join(card(w, "../") for w in ws)
-    page(mix_path(a, b), "「%s×%s」の漫画 %d作品" % (a, b, len(ws)),
-         "「%s」と「%s」の両方が当てはまる漫画%d作品を、あらすじと読める場所つきで紹介。%s" % (a, b, len(ws), "、".join(w["short"] for w in ws[:3])[:60]), body, "../")
+    sup = [(x, y) for x, y in MIXK.get(k + 1, []) if set(p) < set(x)][:12]
+    sub = [x for x in itertools.combinations(p, k - 1) if x in MIXSET] if k > 2 else []
+    if sup: body += '<section><h2>もう1つ重ねる</h2><div class="mixes">%s</div></section>' % "".join(mixlink(x, "../") for x, y in sup)
+    if sub: body += '<section><h2>1つ外して広げる</h2><div class="mixes">%s</div></section>' % "".join(mixlink(x, "../") for x in sub)
+    page(mix_path(*p), "「%s」の漫画 %d作品" % (name, len(ws)),
+         "%sの%sが当てはまる漫画%d作品を、あらすじと読める場所つきで紹介。%s" % ("と".join("「%s」" % t for t in p), "両方" if k == 2 else "すべて", len(ws), "、".join(w["short"] for w in ws[:3])[:60]), body, "../")
 
 # ---------- 作品ページ ----------
 for w in WORKS:
     sim = sorted([(len(set(w["tags"]) & set(o["tags"])), o) for o in WORKS if o is not w], key=lambda x: -x[0])
     sim = [o for n_, o in sim if n_ >= 2][:4]
-    mixes = [(a, b) for a, b in itertools.combinations(sorted(w["tags"], key=lambda t: list(SLUG).index(t)), 2) if (a, b) in MIXSET]
+    wt = sorted(w["tags"], key=TORDER.get)
+    mixes = [p for p in itertools.combinations(wt, 2) if p in MIXSET]
+    mixes += sorted([p for k in (3, 4) for p in itertools.combinations(wt, k) if p in MIXSET], key=lambda p: (len(p), -len(COMBO[p])))[:12]
     body = '<p class="crumb"><a href="../index.html">トップ</a> › %s</p>' % esc(w["short"])
     body += '<article class="work"><h1>%s</h1>%s<p class="au">%s</p><div class="chips">%s</div><h2>どんな話？</h2><p class="intro big">%s</p></article>' % (
         esc(w["short"]), '<p class="full">%s</p>' % esc(w["title"]) if w["title"] != w["short"] else "", esc(w["authors"]),
@@ -165,7 +187,7 @@ for w in WORKS:
     body += read_box(w)
     if mixes:
         body += '<section><h2>この作品のかけ合わせ</h2><div class="mixes">%s</div></section>' % "".join(
-            '<a class="mixl" href="../%s"><b>%s<span>×</span>%s</b><i>%d作品</i></a>' % (mix_path(a, b), esc(a), esc(b), len(PAIRS[(a, b)])) for a, b in mixes)
+            mixlink(p, "../") for p in mixes)
     if sim:
         body += '<section><h2>ジャンルが近い作品</h2><div class="grid">%s</div></section>' % "".join(card(o, "../") for o in sim)
     page("work/%s.html" % w["id"], "%s｜ジャンルと読める場所" % w["short"][:32],
@@ -183,7 +205,7 @@ open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding=
     % "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (u, TODAY) for u in SITEMAP))
 open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE)
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
-print("built", len(SITEMAP), "pages:", N, "works /", len(TAGS), "genres /", len(MIX), "mixes")
+print("built", len(SITEMAP), "pages:", N, "works /", len(TAGS), "genres /", len(MIXK[2]), "+", len(MIXK[3]), "+", len(MIXK[4]), "mixes")
 
 # ---------- スクロールで現れる動き（サイトごとに種類を変える決まり。このサイトは koma＝コマが置かれる動き） ----------
 FX_CSS = {"koma": ".fx{opacity:0;transform:translate(-10px,14px) rotate(-1.2deg)}.fx.fx-in{opacity:1;transform:none;transition:opacity .35s ease,transform .5s cubic-bezier(.2,1.3,.4,1)}"}
