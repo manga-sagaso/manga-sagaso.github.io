@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""漫画かけ合わせナビを docs/ に書き出す。
+"""次に読む漫画さがしナビ（旧名: 漫画かけ合わせナビ。2026-12-15 本人指示で改名）を docs/ に書き出す。
 入力: data/site.json, data/works.json（tools_import.py が作る）, data/tags.json
 画像ファイルは持たない（表紙も載せない）。"""
 import json, os, re, html, urllib.parse, datetime, shutil, itertools
@@ -89,7 +89,7 @@ def page(path, title, desc, body, rel=""):
     full = title if title == S["seo_title"] else "%s｜%s" % (title, S["name"])
     canon = BASE + path.replace("index.html", "")
     nav = "".join('<a href="%s%s">%s</a>' % (rel, u, l) for u, l in
-                  [("index.html", "かけ合わせで探す"), ("genres.html", "ジャンル一覧"), ("about.html", "このサイトについて")])
+                  [("index.html", "次の漫画を探す"), ("genres.html", "ジャンル一覧"), ("about.html", "このサイトについて")])
     h = """<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{full}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
 <meta property="og:title" content="{full}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canon}">
@@ -114,13 +114,13 @@ os.makedirs(os.path.join(OUT, "img")); shutil.copy(os.path.join(ROOT, "assets", 
 # ---------- トップ（選んだジャンルを全部ふくむ作品だけ残す） ----------
 pick = "".join('<button type="button" class="chip pick" data-tag="%s" aria-pressed="false">%s<i>%d</i></button>' % (esc(t), esc(t), len(BY_TAG[t])) for t in TAGS)
 mixl = "".join(mixlink(p) for p, ws in MIXK[2][:18]) + "".join(mixlink(p) for p, ws in MIXK[3][:9]) + "".join(mixlink(p) for p, ws in MIXK[4][:6])
-body = """<img class="hd" src="img/header.jpg" width="1400" height="695" alt="異世界・令嬢・学園ラブコメ・魔法バトル・癒やしの5つのジャンルを、漫画のコマのように並べたカラーのイラスト"><section class="hero"><p class="kicker">{n}作品・{nt}ジャンル</p><h1>ジャンルを重ねて<br>漫画を探す</h1><p class="lead">{lead}</p></section>
+body = """<img class="hd" src="img/header.jpg" width="1400" height="695" alt="異世界・令嬢・学園ラブコメ・魔法バトル・癒やしの5つのジャンルを、漫画のコマのように並べたカラーのイラスト"><section class="hero"><p class="kicker">{n}作品・{nt}ジャンル</p><h1>次に読む漫画を<br>ジャンルを重ねて探す</h1><p class="lead">{lead}</p></section>
 <section class="finder"><h2>ジャンルを選ぶ（いくつでも）</h2><div class="chips picks">{pick}</div>
 <p class="result" aria-live="polite"><b id="cnt">{n}</b>作品が当てはまります <button type="button" id="reset" hidden>選び直す</button></p></section>
 <section><h2 id="list-h">作品一覧</h2><div class="grid" id="grid">{cards}</div><p id="none" hidden>この組み合わせの作品は、まだ載せていません。ジャンルを1つ外すと見つかります。</p></section>
 <section><h2>よくあるかけ合わせ</h2><div class="mixes">{mixl}</div><p class="muted"><a href="genres.html">ジャンルとかけ合わせを全部見る</a></p></section>""".format(
     n=N, nt=len(TAGS), lead=S["lead_html"], pick=pick, cards="".join(card(w) for w in WORKS), mixl=mixl)
-DESC = "1つの漫画に当てはまるジャンルを全部付けて、%d作品を%dジャンルで整理。異世界×転生、令嬢×婚約破棄など、ジャンルを重ねて読みたい一作を探せます。" % (N, len(TAGS))
+DESC = "次に読む漫画を探せます。1つの漫画に当てはまるジャンルを全部付けて、%d作品を%dジャンルで整理。異世界×転生、令嬢×婚約破棄など、ジャンルを重ねて読みたい一作を探せます。" % (N, len(TAGS))
 page("index.html", S["seo_title"], DESC, body)
 
 # ---------- ジャンル一覧 ----------
@@ -194,11 +194,11 @@ for w in WORKS:
          ("%s（%s）。%s" % (w["short"][:30], "・".join(w["tags"][:5]), w["intro"]))[:120], body, "../")
 
 # ---------- このサイトについて・プライバシー ----------
-page("about.html", "このサイトについて", "漫画かけ合わせナビの作り方と、紹介文・ジャンルの付け方について。",
+page("about.html", "このサイトについて", S["name"] + "の作り方と、紹介文・ジャンルの付け方について。",
      '<section class="hero s"><h1>このサイトについて</h1></section><section class="prose">%s</section>' % S["about_html"])
 ad_txt = ("<h2>広告について</h2><p>当サイトは、%s のプログラムに参加しています。リンクを経由して商品が購入されると、運営者に紹介料が入ることがあります。%s</p>" % (ASPS_TXT, "Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。" if S.get("amazon_tag") else "")
           if ADS else "<h2>外部リンクについて</h2><p>各作品のページには、公式の配信ページ・出版社のページと、電子書籍の検索ページへのリンクがあります。</p>")
-page("privacy.html", "プライバシーポリシー", "漫画かけ合わせナビのアクセス解析と外部リンクについて。",
+page("privacy.html", "プライバシーポリシー", S["name"] + "のアクセス解析と外部リンクについて。",
      '<section class="hero s"><h1>プライバシーポリシー</h1></section><section class="prose"><h2>アクセス解析</h2><p>当サイトは、利用状況を知るために Google アナリティクスを使っています。Cookie を使ってデータを集めますが、個人を特定する情報は含みません。ブラウザの設定で Cookie を無効にできます。</p>%s<h2>内容について</h2><p>配信の状況や価格は変わることがあります。最新の情報は、リンク先の各ページの表示をご確認ください。</p></section>' % ad_txt)
 
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>'
