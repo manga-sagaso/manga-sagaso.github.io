@@ -35,6 +35,20 @@ MIXSET = {p for p, _ in ALLMIX}
 mix_path = lambda *p: "mix/%s.html" % "-x-".join(SLUG[t] for t in p)
 def mixlink(p, rel=""):
     return '<a class="mixl" href="%s%s"><b>%s</b><i>%d作品</i></a>' % (rel, mix_path(*p), "<span>×</span>".join(esc(t) for t in p), len(COMBO[p]))
+# かけ合わせの絵（2026-12-16 本人指示）。assets/mix/<slug-x-slug>.jpg（ChatGPT で作った専用の絵）があればそれを、無ければジャンルの絵を 2〜4 枚組み合わせて出す
+MDIR = os.path.join(ROOT, "assets", "mix")
+mix_file = lambda p: "-x-".join(SLUG[t] for t in p) + ".jpg"
+HAS_MIMG = {p for p in MIXSET if os.path.exists(os.path.join(MDIR, mix_file(p)))}
+HAS_GIMG = {t for t in SLUG if os.path.exists(os.path.join(ROOT, "assets", "genre", SLUG[t] + ".jpg"))}
+def mimg(p, rel="", lazy=True):
+    lz = ' loading="lazy"' if lazy else ""
+    if p in HAS_MIMG:
+        return '<span class="mt"><img src="%simg/mix/%s" width="400" height="400"%s alt="%sを1枚に混ぜた絵"></span>' % (rel, mix_file(p), lz, esc("と".join(p)))
+    if not set(p) <= HAS_GIMG: return ""
+    return '<span class="mt m%d">%s</span>' % (len(p), "".join('<img src="%simg/genre/%s.jpg" width="320" height="320"%s alt="">' % (rel, SLUG[t], lz) for t in p))
+def mixcard(p, rel=""):
+    im = mimg(p, rel)
+    return mixlink(p, rel) if not im else '<a class="mixc" href="%s%s">%s<b>%s</b><i>%d作品</i></a>' % (rel, mix_path(*p), im, "<span>×</span>".join("<u>%s</u>" % esc(t) for t in p), len(COMBO[p]))
 KNAME = {2: "2つ", 3: "3つ", 4: "4つ"}
 
 # ---------- 読める場所 ----------
@@ -102,7 +116,7 @@ def page(path, title, desc, body, rel=""):
 <script src="{rel}app.js?v={v}"></script></body></html>""".format(
         full=esc(full), desc=esc(desc), canon=canon, rel=rel, v=TODAY.replace("-", ""), ga=GA_TAG,
         pr='<p class="pr">当サイトはアフィリエイト広告（%s）を利用しています</p>' % ASPS_TXT if ADS else "",
-        name=esc(S["name"]), catch=esc(S["catch"]), nav=nav, body=body, adnote="ヘッダーとジャンルの絵はAI（ChatGPT）で作ったオリジナルのイラストです。", base=BASE)
+        name=esc(S["name"]), catch=esc(S["catch"]), nav=nav, body=body, adnote="ヘッダー・ジャンル・かけ合わせの絵はAI（ChatGPT）で作ったオリジナルのイラストです。", base=BASE)
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(h); SITEMAP.append(canon)
 
@@ -113,12 +127,12 @@ os.makedirs(os.path.join(OUT, "img")); shutil.copy(os.path.join(ROOT, "assets", 
 
 # ---------- トップ（選んだジャンルを全部ふくむ作品だけ残す） ----------
 pick = "".join('<button type="button" class="chip pick" data-tag="%s" aria-pressed="false">%s<i>%d</i></button>' % (esc(t), esc(t), len(BY_TAG[t])) for t in TAGS)
-mixl = "".join(mixlink(p) for p, ws in MIXK[2][:18]) + "".join(mixlink(p) for p, ws in MIXK[3][:9]) + "".join(mixlink(p) for p, ws in MIXK[4][:6])
+mixl = "".join(mixcard(p) for p, ws in MIXK[2][:18] + MIXK[3][:9] + MIXK[4][:6])
 body = """<img class="hd" src="img/header.jpg" width="1400" height="695" alt="異世界・令嬢・学園ラブコメ・魔法バトル・癒やしの5つのジャンルを、漫画のコマのように並べたカラーのイラスト"><section class="hero"><p class="kicker">{n}作品・{nt}ジャンル</p><h1>次に読む漫画を<br>ジャンルを重ねて探す</h1><p class="lead">{lead}</p></section>
 <section class="finder"><h2>ジャンルを選ぶ（いくつでも）</h2><div class="chips picks">{pick}</div>
 <p class="result" aria-live="polite"><b id="cnt">{n}</b>作品が当てはまります <button type="button" id="reset" hidden>選び直す</button></p></section>
 <section><h2 id="list-h">作品一覧</h2><div class="grid" id="grid">{cards}</div><p id="none" hidden>この組み合わせの作品は、まだ載せていません。ジャンルを1つ外すと見つかります。</p></section>
-<section><h2>よくあるかけ合わせ</h2><div class="mixes">{mixl}</div><p class="muted"><a href="genres.html">ジャンルとかけ合わせを全部見る</a></p></section>""".format(
+<section><h2>よくあるかけ合わせ</h2><div class="mixcs">{mixl}</div><p class="muted"><a href="genres.html">ジャンルとかけ合わせを全部見る</a></p></section>""".format(
     n=N, nt=len(TAGS), lead=S["lead_html"], pick=pick, cards="".join(card(w) for w in WORKS), mixl=mixl)
 DESC = "次に読む漫画を探せます。1つの漫画に当てはまるジャンルを全部付けて、%d作品を%dジャンルで整理。異世界×転生、令嬢×婚約破棄など、ジャンルを重ねて読みたい一作を探せます。" % (N, len(TAGS))
 page("index.html", S["seo_title"], DESC, body)
@@ -130,6 +144,9 @@ GIMG = {t for t in TAGS if os.path.exists(os.path.join(GDIR, SLUG[t] + ".jpg"))}
 if GIMG:
     os.makedirs(os.path.join(OUT, "img", "genre"))
     for t in GIMG: shutil.copy(os.path.join(GDIR, SLUG[t] + ".jpg"), os.path.join(OUT, "img", "genre", SLUG[t] + ".jpg"))
+if HAS_MIMG:
+    os.makedirs(os.path.join(OUT, "img", "mix"))
+    for p in HAS_MIMG: shutil.copy(os.path.join(MDIR, mix_file(p)), os.path.join(OUT, "img", "mix", mix_file(p)))
 def gcard(t):
     return ('<a class="gcard" href="genre/%s.html"><img src="img/genre/%s.jpg" width="320" height="320" loading="lazy" alt="%sのイメージの絵"><b>%s</b><i>%d作品</i></a>'
             % (SLUG[t], SLUG[t], esc(t), esc(t), len(BY_TAG[t])))
@@ -139,7 +156,7 @@ rest = [t for t in TAGS if t not in GIMG]
 body += '<section><h2>ジャンル</h2>%s%s</section>' % ('<div class="ggrid">%s</div>' % "".join(gcard(t) for t in TAGS if t in GIMG) if GIMG else "",
                                                    '<div class="chips">%s</div>' % "".join(chip(t, cnt=True) for t in rest) if rest else "")
 for k in MIXK:
-    if MIXK[k]: body += '<section><h2>%sのかけ合わせ（%d組）</h2><div class="mixes">%s</div></section>' % (KNAME[k], len(MIXK[k]), "".join(mixlink(p) for p, ws in MIXK[k]))
+    if MIXK[k]: body += '<section><h2>%sのかけ合わせ（%d組）</h2><div class="mixcs">%s</div><div class="mixes">%s</div></section>' % (KNAME[k], len(MIXK[k]), "".join(mixcard(p) for p, ws in MIXK[k][:24]), "".join(mixlink(p) for p, ws in MIXK[k][24:]))
 page("genres.html", "漫画のジャンル一覧とかけ合わせ", "漫画を%dジャンルと、2〜4ジャンルのかけ合わせ%d組で整理。作品数つきで、読みたいジャンルのページへ進めます。" % (len(TAGS), NMIX), body)
 
 # ---------- ジャンルごとのページ ----------
@@ -150,10 +167,10 @@ for t in TAGS:
     body = '<p class="crumb"><a href="../index.html">トップ</a> › <a href="../genres.html">ジャンル一覧</a> › %s</p>' % esc(t)
     body += '<section class="hero s"><p class="kicker">%d作品</p><h1>「%s」の漫画</h1><p class="lead">「%s」が当てはまる漫画を%d作品、ほかのジャンルと一緒に並べました。もう1つ重ねるなら、どのジャンルにしますか？</p></section>' % (len(ws), esc(t), esc(t), len(ws))
     if rel_mix:
-        body += '<section><h2>「%s」とのかけ合わせ</h2><div class="mixes">%s</div></section>' % (esc(t), "".join(
-            mixlink(p, "../") for p, x in rel_mix))
+        body += '<section><h2>「%s」とのかけ合わせ</h2><div class="mixcs">%s</div><div class="mixes">%s</div></section>' % (esc(t), "".join(
+            mixcard(p, "../") for p, x in rel_mix[:12]), "".join(mixlink(p, "../") for p, x in rel_mix[12:]))
     if rel_more:
-        body += '<section><h2>「%s」をふくむ3つ・4つのかけ合わせ</h2><div class="mixes">%s</div></section>' % (esc(t), "".join(mixlink(p, "../") for p, x in rel_more))
+        body += '<section><h2>「%s」をふくむ3つ・4つのかけ合わせ</h2><div class="mixcs">%s</div></section>' % (esc(t), "".join(mixcard(p, "../") for p, x in rel_more))
     body += '<section><h2>作品</h2><div class="grid">%s</div></section>' % "".join(card(w, "../") for w in ws)
     page("genre/%s.html" % SLUG[t], "「%s」の漫画 %d作品" % (t, len(ws)),
          "「%s」が当てはまる漫画%d作品を、あらすじと読める場所つきで紹介。%s" % (t, len(ws), "、".join(w["short"] for w in ws[:3])[:60]), body, "../")
@@ -162,14 +179,14 @@ for t in TAGS:
 for p, ws in ALLMIX:
     k = len(p); name = "×".join(p); q = "」×「".join(esc(t) for t in p)
     body = '<p class="crumb"><a href="../index.html">トップ</a> › <a href="../genres.html">ジャンル一覧</a> › %s</p>' % esc(name)
-    body += ('<section class="hero s"><p class="kicker">%d作品</p><h1>「%s」の漫画</h1><p class="lead">%s%sが当てはまる漫画は%d作品です。あらすじを読んで、気になる一作は見つかりそうですか？</p>'
+    body += ('<section class="hero s mixhero">' + mimg(p, "../", False) + '<p class="kicker">%d作品</p><h1>「%s」の漫画</h1><p class="lead">%s%sが当てはまる漫画は%d作品です。あらすじを読んで、気になる一作は見つかりそうですか？</p>'
              '<div class="chips">%s</div></section>') % (len(ws), q, "と".join("「%s」" % esc(t) for t in p), "の両方" if k == 2 else "の%sすべて" % KNAME[k],
                                                         len(ws), "".join(chip(t, "../", True) for t in p))
     body += '<section><h2>作品</h2><div class="grid">%s</div></section>' % "".join(card(w, "../") for w in ws)
     sup = [(x, y) for x, y in MIXK.get(k + 1, []) if set(p) < set(x)][:12]
     sub = [x for x in itertools.combinations(p, k - 1) if x in MIXSET] if k > 2 else []
-    if sup: body += '<section><h2>もう1つ重ねる</h2><div class="mixes">%s</div></section>' % "".join(mixlink(x, "../") for x, y in sup)
-    if sub: body += '<section><h2>1つ外して広げる</h2><div class="mixes">%s</div></section>' % "".join(mixlink(x, "../") for x in sub)
+    if sup: body += '<section><h2>もう1つ重ねる</h2><div class="mixcs">%s</div></section>' % "".join(mixcard(x, "../") for x, y in sup)
+    if sub: body += '<section><h2>1つ外して広げる</h2><div class="mixcs">%s</div></section>' % "".join(mixcard(x, "../") for x in sub)
     page(mix_path(*p), "「%s」の漫画 %d作品" % (name, len(ws)),
          "%sの%sが当てはまる漫画%d作品を、あらすじと読める場所つきで紹介。%s" % ("と".join("「%s」" % t for t in p), "両方" if k == 2 else "すべて", len(ws), "、".join(w["short"] for w in ws[:3])[:60]), body, "../")
 
