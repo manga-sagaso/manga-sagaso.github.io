@@ -493,9 +493,12 @@
    "url": "https://mechacomic.jp/books/206112",
    "title": "いらないスキル買い取ります",
    "authors": "古林けやき/昼熊/しのとうこ"
-  }
+  },
+  "_line2": 1
  },
- "w88ba4623": {},
+ "w88ba4623": {
+  "_line2": 1
+ },
  "w5ca9dac8": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/219554/",
@@ -506,7 +509,13 @@
    "url": "https://mechacomic.jp/books/170643",
    "title": "Dジェネシス ダンジョンが出来て3年",
    "authors": "平未夜/之貫紀/ttl"
-  }
+  },
+  "line": {
+   "url": "https://manga.line.me/book/product_list?product_id=E630309",
+   "title": "Dジェネシス ダンジョンが出来て３年",
+   "authors": ""
+  },
+  "_line2": 1
  },
  "w2cee365c": {
   "cmoa": {
@@ -518,7 +527,13 @@
    "url": "https://mechacomic.jp/books/262208",
    "title": "剣聖サラリーマン無双～幼馴染みがときどき人類を救う手伝いを頼んでくる～",
    "authors": "一江左かさね/オハド/へいろー"
-  }
+  },
+  "line": {
+   "url": "https://manga.line.me/title/S159681",
+   "title": "剣聖サラリーマン無双～幼馴染みがときどき人類を救う手伝いを頼んでくる～",
+   "authors": ""
+  },
+  "_line2": 1
  },
  "w5e35a72d": {
   "cmoa": {
@@ -530,7 +545,8 @@
    "url": "https://mechacomic.jp/books/290312",
    "title": "幼馴染に陰で都合の良い男呼ばわりされた俺は、好意をリセットして普通に青春を送りたい",
    "authors": "野良うさぎ/一筆ナナシ/Re岳"
-  }
+  },
+  "_line2": 1
  },
  "wcce1ff5d": {
   "cmoa": {
@@ -542,7 +558,8 @@
    "url": "https://mechacomic.jp/books/187076",
    "title": "ダンジョン・ファーム～家を追い出されたので、ダンジョンに農場をつくって暮らそうと思います～(コミック)",
    "authors": "鈴木竜一/シソ/もずくず"
-  }
+  },
+  "_line2": 1
  },
  "wd5fe93ff": {
   "cmoa": {
@@ -554,7 +571,8 @@
    "url": "https://mechacomic.jp/books/176461",
    "title": "婚約破棄された公爵令嬢は令嬢の仮面を脱ぎ捨てる",
    "authors": "鈴森ねこ/宮間諒"
-  }
+  },
+  "_line2": 1
  },
  "w39fa9baa": {
   "cmoa": {
@@ -566,7 +584,8 @@
    "url": "https://mechacomic.jp/books/138797",
    "title": "卑怯者だと勇者パーティを追放されたので働くことを止めました",
    "authors": "上下左右/がおう/梅之シイ"
-  }
+  },
+  "_line2": 1
  },
  "w484e38cc": {
   "cmoa": {
@@ -645,7 +664,8 @@
    "url": "https://mechacomic.jp/books/248614",
    "title": "陰キャの俺が席替えでS級美少女に囲まれたら秘密の関係が始まった。",
    "authors": "バラマツヒトミ/星野星野/黒兎ゆう"
-  }
+  },
+  "_line2": 1
  },
  "w7bece5da": {
   "cmoa": {
@@ -657,7 +677,8 @@
    "url": "https://mechacomic.jp/books/160457",
    "title": "お隣の天使様にいつの間にか駄目人間にされていた件",
    "authors": "佐伯さん(GA文庫/SBクリエイティブ刊)/はねこと/芝田わん/優木すず"
-  }
+  },
+  "_line2": 1
  },
  "wc4b090b1": {
   "cmoa": {
@@ -669,9 +690,17 @@
    "url": "https://mechacomic.jp/books/285381",
    "title": "俺自身には何の力もないけれど、スキル＜統べる者＞で最強に。裏切った連中が落ちぶれているが知ったことか!",
    "authors": "焼納豆/鎌野優人/宇佐美薫/夕霧そふる/鎌野優人"
-  }
+  },
+  "line": {
+   "url": "https://manga.line.me/title/S162420",
+   "title": "俺自身には何の力もないけれど、スキル＜統べる者＞で最強に。裏切った連中が落ちぶれているが知ったことか！",
+   "authors": ""
+  },
+  "_line2": 1
  },
- "wc8816c98": {},
+ "wc8816c98": {
+  "_line2": 1
+ },
  "w8bfdbedc": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/327856/",
@@ -682,14 +711,16 @@
    "url": "https://mechacomic.jp/books/238967",
    "title": "戦地から帰ってきたタカシ君。普通に高校生活を送りたい(コミック)",
    "authors": "紗和/安い芸/千種みのり"
-  }
+  },
+  "_line2": 1
  },
  "w96b6314f": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/275234/",
    "title": "異世界でテイムした最強の使い魔は、幼馴染の美少女でした",
    "authors": "すかいふぁーむ / 長谷川 / 片桐"
-  }
+  },
+  "_line2": 1
  },
  "w062a666d": {
   "cmoa": {
@@ -701,7 +732,8 @@
    "url": "https://mechacomic.jp/books/173793",
    "title": "幼馴染彼女のモラハラがひどいんで絶縁宣言してやった ～自分らしく生きることにしたら、なぜか隣の席の隠れ美少女から告白された～",
    "authors": "斧名田マニマニ/ヒゲ"
-  }
+  },
+  "_line2": 1
  },
  "wb71a86e0": {
   "cmoa": {
@@ -713,7 +745,13 @@
    "url": "https://mechacomic.jp/books/229174",
    "title": "氷結令嬢さまをフォローしたら、メチャメチャ溺愛されてしまった件@comic【単話】",
    "authors": "ハレノチアメ/愛坂タカト/Bcoca"
-  }
+  },
+  "line": {
+   "url": "https://manga.line.me/book/product_list?product_id=E898283",
+   "title": "氷結令嬢さまをフォローしたら、メチャメチャ溺愛されてしまった件＠comic",
+   "authors": ""
+  },
+  "_line2": 1
  },
  "w69924fe5": {
   "cmoa": {
@@ -725,7 +763,8 @@
    "url": "https://mechacomic.jp/books/182644",
    "title": "推定悪役令嬢は国一番のブサイクに嫁がされるようです",
    "authors": "菓月わわの/恵ノ島すず/藤村ゆかこ"
-  }
+  },
+  "_line2": 1
  },
  "waad3cbaa": {
   "cmoa": {
@@ -737,7 +776,8 @@
    "url": "https://mechacomic.jp/books/123923",
    "title": "ハリガネサービス",
    "authors": "荒達哉"
-  }
+  },
+  "_line2": 1
  },
  "w10bb6a44": {
   "cmoa": {
@@ -749,7 +789,8 @@
    "url": "https://mechacomic.jp/books/282573",
    "title": "雑魚が半グレを狩る 底辺サバイバーの復讐",
    "authors": "荒井チェイサー/やぶうちゆうき"
-  }
+  },
+  "_line2": 1
  },
  "w13a1d182": {
   "cmoa": {
@@ -761,7 +802,8 @@
    "url": "https://mechacomic.jp/books/46541",
    "title": "リベロ革命!!",
    "authors": "田中モトユキ"
-  }
+  },
+  "_line2": 1
  },
  "w1e7eea4b": {
   "cmoa": {
@@ -773,7 +815,8 @@
    "url": "https://mechacomic.jp/books/204990",
    "title": "配達先のお姉さんが怖すぎる",
    "authors": "頼間リヨ"
-  }
+  },
+  "_line2": 1
  },
  "wbdc0c8ba": {
   "cmoa": {
@@ -785,14 +828,16 @@
    "url": "https://mechacomic.jp/books/125293",
    "title": "モンスターがあふれる世界になったので、好きに生きたいと思います",
    "authors": "よっしゃあっ!(GAノベル/SBクリエイティブ刊)/ラルサン/こるせ"
-  }
+  },
+  "_line2": 1
  },
  "w71f11d30": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/251384/",
    "title": "高校生WEB作家のモテ生活「あんたが神作家なわけないでしょ」と僕を振った幼馴染が後悔してるけどもう遅い",
    "authors": "茨木野（GA文庫／SBクリエイティブ刊） / さとうゆう / 一乃ゆゆ"
-  }
+  },
+  "_line2": 1
  },
  "w676a8dae": {
   "cmoa": {
@@ -843,7 +888,9 @@
    "authors": "あかりりゅりゅ羽/榊原モンショー"
   }
  },
- "wf22ced8f": {},
+ "wf22ced8f": {
+  "_line2": 1
+ },
  "w1375aad8": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/380284/",
@@ -854,7 +901,13 @@
    "url": "https://mechacomic.jp/books/323061",
    "title": "何の取り柄もない平凡な俺が美人双子姉妹を命懸けで助けた結果、実はヤンデレだった二人をガチ惚れさせてしまった件",
    "authors": "水島紗鳥/megumi/にわ田"
-  }
+  },
+  "line": {
+   "url": "https://manga.line.me/book/product_list?product_id=E1010203",
+   "title": "何の取り柄もない平凡な俺が美人双子姉妹を命懸けで助けた結果、実はヤンデレだった二人をガチ惚れさせてしまった件【分冊版】",
+   "authors": ""
+  },
+  "_line2": 1
  },
  "wbef54264": {
   "cmoa": {
@@ -866,9 +919,12 @@
    "url": "https://mechacomic.jp/books/248272",
    "title": "アラフォー男の東京ダンジョン生活",
    "authors": "朝倉一二三/南条アキマサ"
-  }
+  },
+  "_line2": 1
  },
- "wb31f49e8": {},
+ "wb31f49e8": {
+  "_line2": 1
+ },
  "w992f5bd5": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/351423/",
@@ -879,7 +935,8 @@
    "url": "https://mechacomic.jp/books/253359",
    "title": "妹の配信に入り込んだらVTuber扱いされた件",
    "authors": "江波界司/海戸あお/みず(artumph)"
-  }
+  },
+  "_line2": 1
  },
  "wa870fb80": {
   "cmoa": {
@@ -891,7 +948,8 @@
    "url": "https://mechacomic.jp/books/183062",
    "title": "ネットの『推し』とリアルの『推し』が隣に引っ越してきた",
    "authors": "カタケイ/遥透子/秋乃える"
-  }
+  },
+  "_line2": 1
  },
  "w95dd91c0": {
   "cmoa": {
@@ -903,7 +961,8 @@
    "url": "https://mechacomic.jp/books/138997",
    "title": "ひとりぼっちの異世界攻略",
    "authors": "びび/五示正司"
-  }
+  },
+  "_line2": 1
  },
  "we725e676": {
   "cmoa": {
@@ -915,7 +974,8 @@
    "url": "https://mechacomic.jp/books/228680",
    "title": "ネットアイドルの配信を手伝っていたマネージャーの俺、なぜかバズってしまう",
    "authors": "許瑞峰/べに時雨/木嶋隆太"
-  }
+  },
+  "_line2": 1
  },
  "w34e86f0c": {
   "cmoa": {
@@ -927,7 +987,8 @@
    "url": "https://mechacomic.jp/books/155921",
    "title": "才女のお世話",
    "authors": "坂石遊作/水島空彦/みわべさくら"
-  }
+  },
+  "_line2": 1
  },
  "wf4c99da4": {
   "cmoa": {
@@ -939,21 +1000,29 @@
    "url": "https://mechacomic.jp/books/209007",
    "title": "高校時代に傲慢だった女王様との同棲生活は意外と居心地が悪くない",
    "authors": "ミソネタ・ドザえもん/兎川律/ユーキあきら/ゆがー"
-  }
+  },
+  "_line2": 1
  },
  "w64d45cf9": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/168514/",
    "title": "チェンソーマン",
    "authors": "藤本タツキ"
-  }
+  },
+  "_line2": 1
  },
  "w4d2c72d9": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/376789/",
    "title": "テキヤ狼　裏メニューは復讐【分冊版】",
    "authors": "荒井チェイサー / 岡田鯛"
-  }
+  },
+  "line": {
+   "url": "https://manga.line.me/title/S164887",
+   "title": "テキヤ狼 裏メニューは復讐",
+   "authors": ""
+  },
+  "_line2": 1
  },
  "wd8751d14": {
   "cmoa": {
@@ -965,7 +1034,8 @@
    "url": "https://mechacomic.jp/books/203668",
    "title": "ベル・プペーのスパダリ婚約～「好みじゃない」と言われた人形姫、我慢をやめたら皇子がデレデレになった。実に愛い!～(コミック)",
    "authors": "朝霧あさき/セレン"
-  }
+  },
+  "_line2": 1
  },
  "wac819c4e": {
   "cmoa": {
@@ -977,7 +1047,13 @@
    "url": "https://mechacomic.jp/books/308354",
    "title": "汝、現代ダンジョンに希望を持つべからず",
    "authors": "鋼我/うえじん/ウタクニ/桜井竜矢/みやま零"
-  }
+  },
+  "line": {
+   "url": "https://manga.line.me/book/product_list?product_id=E1014132",
+   "title": "汝、現代ダンジョンに希望を持つべからず",
+   "authors": ""
+  },
+  "_line2": 1
  },
  "w35e73710": {
   "cmoa": {
@@ -989,7 +1065,13 @@
    "url": "https://mechacomic.jp/books/290347",
    "title": "呪いのせいで勇者パーティーを追放されたおっさん戦士、領主になってマイペースに辺境開拓を進めていたはずが強すぎて爆速で領地が発展していきます",
    "authors": "すかいふぁーむ/nns/茶心彩/淀壱"
-  }
+  },
+  "line": {
+   "url": "https://manga.line.me/book/product_list?product_id=E992361",
+   "title": "呪いのせいで勇者パーティーを追放されたおっさん戦士、領主になってマイペースに辺境開拓を進めていたはずが強すぎて爆速で領地が発展していきます",
+   "authors": ""
+  },
+  "_line2": 1
  },
  "w6ff9a676": {
   "cmoa": {
@@ -1046,7 +1128,8 @@
    "url": "https://mechacomic.jp/books/149933",
    "title": "転生少女はまず一歩からはじめたい～魔物がいるとか聞いてない!～",
    "authors": "岡村アユム/カヤ/那流"
-  }
+  },
+  "_line2": 1
  },
  "w7f2f1766": {
   "cmoa": {
@@ -1058,18 +1141,26 @@
    "url": "https://mechacomic.jp/books/163541",
    "title": "『ショップ』スキルさえあれば、ダンジョン化した世界でも楽勝だ ～迫害された少年の最強ざまぁライフ～",
    "authors": "十本スイ/たのそ/夜ノみつき"
-  }
+  },
+  "_line2": 1
  },
- "w49aafc95": {},
+ "w49aafc95": {
+  "_line2": 1
+ },
  "wbb462be0": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/353545/",
    "title": "異世界サモナー、神話の怪物達と現代で無双する　～裏切られた元英雄は、愛重めな仲間と平和に暮らしたい～",
    "authors": "金良やんま / 鬼怒藍落 / 香澄"
-  }
+  },
+  "_line2": 1
  },
- "w6a63bc35": {},
- "wb962ec29": {},
+ "w6a63bc35": {
+  "_line2": 1
+ },
+ "wb962ec29": {
+  "_line2": 1
+ },
  "w6825d1cd": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/270750/",
@@ -1080,7 +1171,8 @@
    "url": "https://mechacomic.jp/books/175647",
    "title": "ギャルに優しいオタク君",
    "authors": "138ネコ/草中"
-  }
+  },
+  "_line2": 1
  },
  "wc042c5a0": {
   "cmoa": {
@@ -1092,7 +1184,13 @@
    "url": "https://mechacomic.jp/books/179918",
    "title": "断罪されている悪役令嬢と入れ替わって婚約者たちをぶっ飛ばしたら、溺愛が待っていました(コミック)",
    "authors": "乗出いきる/BlueBlue"
-  }
+  },
+  "line": {
+   "url": "https://manga.line.me/book/product_list?product_id=E779266",
+   "title": "断罪されている悪役令嬢と入れ替わって婚約者たちをぶっ飛ばしたら、溺愛が待っていました（コミック）",
+   "authors": ""
+  },
+  "_line2": 1
  },
  "w774f9f75": {
   "cmoa": {
@@ -1104,7 +1202,8 @@
    "url": "https://mechacomic.jp/books/198981",
    "title": "双子まとめて『カノジョ』にしない?",
    "authors": "飴色みそ/白井ムク/千種みのり"
-  }
+  },
+  "_line2": 1
  },
  "wcc08af10": {
   "cmoa": {
@@ -1116,7 +1215,8 @@
    "url": "https://mechacomic.jp/books/209006",
    "title": "許嫁が出来たと思ったら、その許嫁が学校で有名な『悪役令嬢』だったんだけど、どうすればいい?",
    "authors": "疎陀陽/森あいり/みわべさくら"
-  }
+  },
+  "_line2": 1
  },
  "w9f96c2ae": {
   "cmoa": {
@@ -1128,7 +1228,8 @@
    "url": "https://mechacomic.jp/books/215381",
    "title": "役立たず冒険者【メニュー画面】で英雄に! 課金するほどチート機能が手に入るんですが!?",
    "authors": "万野みずき/たるたるぐんぐん"
-  }
+  },
+  "_line2": 1
  },
  "w07a5c15a": {
   "cmoa": {
@@ -1140,7 +1241,8 @@
    "url": "https://mechacomic.jp/books/140457",
    "title": "異世界でチート能力を手にした俺は、現実世界をも無双する",
    "authors": "港川一臣/美紅/桑島黎音"
-  }
+  },
+  "_line2": 1
  },
  "wa5e261c5": {
   "cmoa": {
@@ -1152,7 +1254,8 @@
    "url": "https://mechacomic.jp/books/208041",
    "title": "婚約破棄された王太子を慰めたら、業務命令のふりした溺愛が始まりました。",
    "authors": "夏々篠ねむ/里海慧"
-  }
+  },
+  "_line2": 1
  },
  "wabd770ef": {
   "cmoa": {
@@ -1164,10 +1267,15 @@
    "url": "https://mechacomic.jp/books/130109",
    "title": "勇者パーティーを追放されたビーストテイマー、最強種の猫耳少女と出会う",
    "authors": "深山鈴/茂村モト/益田学昭"
-  }
+  },
+  "_line2": 1
  },
- "w56663b83": {},
- "w675015d4": {},
+ "w56663b83": {
+  "_line2": 1
+ },
+ "w675015d4": {
+  "_line2": 1
+ },
  "w5ec17c4c": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/327666/",
@@ -1178,7 +1286,8 @@
    "url": "https://mechacomic.jp/books/214911",
    "title": "身代わりで嫁いだ冷酷国王は初恋相手でした",
    "authors": "あおい(テラーノベル)/輝"
-  }
+  },
+  "_line2": 1
  },
  "w61c68b4e": {
   "cmoa": {
@@ -1245,7 +1354,13 @@
    "url": "https://mechacomic.jp/books/209879",
    "title": "辺境モブ貴族のウチに嫁いできた悪役令嬢が、めちゃくちゃできる良い嫁なんだが?",
    "authors": "tera/朝倉はやて/徹田"
-  }
+  },
+  "line": {
+   "url": "https://manga.line.me/book/product_list?product_id=E883261",
+   "title": "辺境モブ貴族のウチに嫁いできた悪役令嬢が、めちゃくちゃできる良い嫁なんだが？",
+   "authors": ""
+  },
+  "_line2": 1
  },
  "w3a5d7222": {
   "cmoa": {
@@ -1257,7 +1372,8 @@
    "url": "https://mechacomic.jp/books/253264",
    "title": "黒髪清楚の冷酷美少女を助けたら、俺と二人きりの時だけデレるようになった件",
    "authors": "ぷらぷら/にゃろっと/ぶし"
-  }
+  },
+  "_line2": 1
  },
  "w96584113": {
   "cmoa": {
@@ -1269,7 +1385,8 @@
    "url": "https://mechacomic.jp/books/168697",
    "title": "悪女は今日も楽しい",
    "authors": "stew.J/SWE/Niniyang"
-  }
+  },
+  "_line2": 1
  },
  "w10c527c6": {
   "cmoa": {
@@ -1293,7 +1410,8 @@
    "url": "https://mechacomic.jp/books/231837",
    "title": "ダンジョン配信を切り忘れた有名配信者を助けたら、伝説の探索者としてバズりはじめた ～陰キャの俺、謎スキルだと思っていた《ルール無視》でうっかり無双～(コミック)",
    "authors": "鳴九/どまどま"
-  }
+  },
+  "_line2": 1
  },
  "wd1298442": {
   "cmoa": {
@@ -1305,9 +1423,12 @@
    "url": "https://mechacomic.jp/books/239591",
    "title": "お前呼ばわりで婚約破棄?隣国で自由を謳歌するのでどうぞお構いなく!～追放令嬢、実は最強精霊師でした～",
    "authors": "タクヘイ/雨宮れん/RAHWIA"
-  }
+  },
+  "_line2": 1
  },
- "wa654b79e": {},
+ "wa654b79e": {
+  "_line2": 1
+ },
  "w1de07870": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/274928/",
@@ -1318,14 +1439,21 @@
    "url": "https://mechacomic.jp/books/246199",
    "title": "お金が大好きな平民の私は卑屈貴族と契約結婚して愛し愛されます コミック版",
    "authors": "青井さび/ゴルゴンゾーラ三国"
-  }
+  },
+  "_line2": 1
  },
  "w073eef3e": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/324930/",
    "title": "俺だけ余裕の異世界サバイバル ～転移先の無人島で楽しむハーレムライフ～",
    "authors": "絢乃 / コア助"
-  }
+  },
+  "line": {
+   "url": "https://manga.line.me/title/S165284",
+   "title": "俺だけ余裕の異世界サバイバル ～転移先の無人島で楽しむハーレムライフ～ 【連載版】",
+   "authors": ""
+  },
+  "_line2": 1
  },
  "wc14725ab": {
   "cmoa": {
@@ -1337,9 +1465,12 @@
    "url": "https://mechacomic.jp/books/175700",
    "title": "追放された転生貴族、外れスキルで内政無双～気ままに領地運営するはずが、スキル『ガチャ』のお陰で最強領地を作り上げてしまった～",
    "authors": "雪月佳/白石新/転"
-  }
+  },
+  "_line2": 1
  },
- "w9489c895": {},
+ "w9489c895": {
+  "_line2": 1
+ },
  "w0fa3d481": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/275694/",
@@ -1350,7 +1481,8 @@
    "url": "https://mechacomic.jp/books/180942",
    "title": "「赤毛の役立たず」とクビになった魔力なしの魔女ですが、「薬草の知識がハンパない!」と王立研究所に即採用されました。",
    "authors": "天宮こなつ/糸加/糸加"
-  }
+  },
+  "_line2": 1
  },
  "w14cb4fdc": {
   "cmoa": {
@@ -1362,7 +1494,8 @@
    "url": "https://mechacomic.jp/books/206107",
    "title": "苛烈な聖女様 ～聖女召喚?!これは拐かしだし、其方達は全員罪人じゃ!!～",
    "authors": "千椛/松ノ木セブン"
-  }
+  },
+  "_line2": 1
  },
  "w53e32a77": {
   "cmoa": {
@@ -1374,7 +1507,8 @@
    "url": "https://mechacomic.jp/books/97105",
    "title": "外道の歌",
    "authors": "渡邊ダイスケ"
-  }
+  },
+  "_line2": 1
  },
  "w51c76918": {
   "cmoa": {
@@ -1386,7 +1520,8 @@
    "url": "https://mechacomic.jp/books/117543",
    "title": "EDENS ZERO",
    "authors": "真島ヒロ"
-  }
+  },
+  "_line2": 1
  },
  "w7bd51cf4": {
   "cmoa": {
@@ -1398,7 +1533,8 @@
    "url": "https://mechacomic.jp/books/159746",
    "title": "スーパーの裏でヤニ吸うふたり",
    "authors": "地主"
-  }
+  },
+  "_line2": 1
  },
  "w175a3133": {
   "cmoa": {
@@ -1410,9 +1546,12 @@
    "url": "https://mechacomic.jp/books/261031",
    "title": "灰宮先輩は怖くてかわいい",
    "authors": "神山すむ"
-  }
+  },
+  "_line2": 1
  },
- "w8012722e": {},
+ "w8012722e": {
+  "_line2": 1
+ },
  "w7948e7af": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/334402/",
@@ -1423,7 +1562,8 @@
    "url": "https://mechacomic.jp/books/229652",
    "title": "アンタと幼なじみってだけでもイヤなのに!～絶交から始まるS級美少女との学園成り上がり生活～",
    "authors": "裕時悠示(講談社ラノベ文庫刊)/とうのきり/藤真拓哉"
-  }
+  },
+  "_line2": 1
  },
  "w77ee1ba4": {
   "cmoa": {
@@ -2282,7 +2422,8 @@
    "url": "https://mechacomic.jp/books/237122",
    "title": "転生した空間魔法使いは正体隠して目立ちたい!",
    "authors": "るり原ズラチー/岳鳥翁/KeG"
-  }
+  },
+  "_line2": 1
  },
  "we33af270": {
   "cmoa": {
@@ -2423,7 +2564,8 @@
    "url": "https://mechacomic.jp/books/146158",
    "title": "そんな家族なら捨てちゃえば?",
    "authors": "村山渉"
-  }
+  },
+  "_line2": 1
  },
  "wf2b84483": {
   "cmoa": {
@@ -2461,7 +2603,9 @@
    "authors": "まるせい/青沼/Tobi"
   }
  },
- "wfe45feb6": {},
+ "wfe45feb6": {
+  "_line2": 1
+ },
  "wf4b53cff": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/358321/",
@@ -2862,7 +3006,13 @@
    "url": "https://mechacomic.jp/books/235811",
    "title": "無能と言われ続けた魔導師、実は世界最強なのに幽閉されていたので自覚なし",
    "authors": "すちふぁ/奉/mmu"
-  }
+  },
+  "line": {
+   "url": "https://manga.line.me/book/product_list?product_id=E921953",
+   "title": "無能と言われ続けた魔導師、実は世界最強なのに幽閉されていたので自覚なし（ガルドコミックス）",
+   "authors": ""
+  },
+  "_line2": 1
  },
  "wd9609aec": {
   "cmoa": {
@@ -2874,7 +3024,8 @@
    "url": "https://mechacomic.jp/books/298337",
    "title": "不遇職『テイマー』なせいでパーティーを追放されたので、辺境でスローライフを送ります",
    "authors": "しんこせい/木目鏡/ゆのひと"
-  }
+  },
+  "_line2": 1
  },
  "w2799bb48": {
   "cmoa": {
@@ -2886,7 +3037,8 @@
    "url": "https://mechacomic.jp/books/147123",
    "title": "ヘルモード ～やり込み好きのゲーマーは廃設定の異世界で無双する～はじまりの召喚士",
    "authors": "鉄田猿児/ハム男/藻"
-  }
+  },
+  "_line2": 1
  },
  "w23158eb5": {
   "cmoa": {
@@ -2910,7 +3062,8 @@
    "url": "https://mechacomic.jp/books/205696",
    "title": "趣味を極めて自由に生きろ! ただし、神々は愛し子に異世界改革をお望みです",
    "authors": "八川キュウ/紫南"
-  }
+  },
+  "_line2": 1
  },
  "w431d7e63": {
   "cmoa": {
@@ -2922,7 +3075,8 @@
    "url": "https://mechacomic.jp/books/253308",
    "title": "追放された不遇職『テイマー』ですが、2つ目の職業が万能職『配合術師』だったので俺だけの最強パーティを作ります",
    "authors": "志鷹志紀/十神真/弥南せいら"
-  }
+  },
+  "_line2": 1
  },
  "w991197e6": {
   "cmoa": {
@@ -2934,7 +3088,8 @@
    "url": "https://mechacomic.jp/books/184371",
    "title": "クラスで2番目に可愛い女の子と友だちになった",
    "authors": "尾野凛/たかた/日向あずり"
-  }
+  },
+  "_line2": 1
  },
  "wcfc93b71": {
   "cmoa": {
@@ -2958,7 +3113,13 @@
    "url": "https://mechacomic.jp/books/209863",
    "title": "神を【神様ガチャ】で生み出し放題",
    "authors": "こはるんるん/一竜輝/riritto"
-  }
+  },
+  "line": {
+   "url": "https://manga.line.me/book/product_list?product_id=E761481",
+   "title": "神を【神様ガチャ】で生み出し放題",
+   "authors": ""
+  },
+  "_line2": 1
  },
  "w679c6afc": {
   "cmoa": {
@@ -2994,7 +3155,8 @@
    "url": "https://mechacomic.jp/books/161134",
    "title": "大自然の魔法師アシュト、廃れた領地でスローライフ",
    "authors": "小田山るすけ/さとう"
-  }
+  },
+  "_line2": 1
  },
  "w555e4f87": {
   "cmoa": {
@@ -3054,7 +3216,8 @@
    "url": "https://mechacomic.jp/books/217048",
    "title": "勘当貴族なオレのクズギフトが強すぎる!",
    "authors": "颯希/赤白玉ゆずる"
-  }
+  },
+  "_line2": 1
  },
  "wa0a23ec8": {
   "cmoa": {
@@ -4090,7 +4253,9 @@
    "authors": "長野文三郎 / 結城心一 / てんまそ"
   }
  },
- "w760a352a": {},
+ "w760a352a": {
+  "_line2": 1
+ },
  "w1bbdd115": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/221807/",
@@ -4132,7 +4297,8 @@
    "url": "https://mechacomic.jp/books/157375",
    "title": "THE NEW GATE",
    "authors": "三輪ヨシユキ/風波しのぎ"
-  }
+  },
+  "_line2": 1
  },
  "wa28357b3": {
   "cmoa": {
@@ -4148,7 +4314,9 @@
    "authors": "大前貴史 / 明鏡シスイ / tef"
   }
  },
- "w1fdb303b": {},
+ "w1fdb303b": {
+  "_line2": 1
+ },
  "w47137c5b": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/277893/",
@@ -4190,7 +4358,8 @@
    "url": "https://mechacomic.jp/books/67385",
    "title": "夏目友人帳",
    "authors": "緑川ゆき"
-  }
+  },
+  "_line2": 1
  },
  "w291f9e0c": {
   "cmoa": {
@@ -4202,7 +4371,8 @@
    "url": "https://mechacomic.jp/books/216469",
    "title": "他校の氷姫を助けたら、お友達から始める事になりました",
    "authors": "椀田くろ/皐月陽龍/みすみ"
-  }
+  },
+  "_line2": 1
  },
  "we27c53a8": {
   "cmoa": {
@@ -4214,7 +4384,8 @@
    "url": "https://mechacomic.jp/books/157072",
    "title": "未実装のラスボス達が仲間になりました。",
    "authors": "緋呂河とも/ながワサビ64/かわく"
-  }
+  },
+  "_line2": 1
  },
  "w07154b96": {
   "cmoa": {
@@ -4386,7 +4557,9 @@
    "authors": "名苗秋緒/九頭七尾/上田夢人"
   }
  },
- "w36be7d32": {},
+ "w36be7d32": {
+  "_line2": 1
+ },
  "w2700fc0c": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/296624/",
@@ -4461,7 +4634,8 @@
    "url": "https://www.cmoa.jp/title/228140/",
    "title": "最強の王様、二度目の人生は何をする？",
    "authors": "TurtleMe / Fuyuki23"
-  }
+  },
+  "_line2": 1
  },
  "w3f554b40": {
   "cmoa": {
@@ -4547,7 +4721,9 @@
    "authors": "匣乃シュリ/煙雨"
   }
  },
- "w6c4bcaec": {},
+ "w6c4bcaec": {
+  "_line2": 1
+ },
  "w3c9370ac": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/254803/",
@@ -4584,7 +4760,9 @@
    "authors": "硬梨菜/不二涼介"
   }
  },
- "w2df49a99": {},
+ "w2df49a99": {
+  "_line2": 1
+ },
  "w5e9fe2cd": {
   "cmoa": {
    "url": "https://www.cmoa.jp/title/279175/",
@@ -5038,7 +5216,8 @@
    "url": "https://mechacomic.jp/books/237063",
    "title": "俺が告白されてから、お嬢の様子がおかしい。",
    "authors": "左リュウ(HJ文庫/ホビージャパン刊)/八塔雪/竹花ノート"
-  }
+  },
+  "_line2": 1
  },
  "w30959fba": {
   "cmoa": {
@@ -5292,21 +5471,330 @@
    "url": "https://mechacomic.jp/books/95173",
    "title": "PSYREN―サイレン―",
    "authors": "岩代俊明"
-  }
+  },
+  "_line2": 1
  },
  "we79d684e": {
   "mecha": {
    "url": "https://mechacomic.jp/books/198503",
    "title": "変な絵(コミック)",
    "authors": "相羽紀行/雨穴"
-  }
+  },
+  "_line2": 1
  },
  "wdc2ef16a": {
   "mecha": {
    "url": "https://mechacomic.jp/books/148085",
    "title": "アオのハコ",
    "authors": "三浦糀"
+  },
+  "_line2": 1
+ },
+ "wb7d67b30": {},
+ "weaf16b70": {
+  "_line2": 1
+ },
+ "wbd012e21": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/228170",
+   "title": "桃草さんがものぐさすぎる!!",
+   "authors": "餡実ツキ"
   }
  },
- "wb7d67b30": {}
+ "wcd6432c5": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/153828",
+   "title": "勇者パーティーを追放された俺だが、俺から巣立ってくれたようで嬉しい。……なので大聖女、お前に追って来られては困るのだが?(コミック)",
+   "authors": "初枝れんげ/柴乃櫂人/くりもとぴんこ"
+  }
+ },
+ "wa93f25b8": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/148224",
+   "title": "佐々木とピーちゃん",
+   "authors": "ぶんころり/プレジ和尚/カントク"
+  }
+ },
+ "wdcbc7e3a": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/127663",
+   "title": "夫婦以上、恋人未満。",
+   "authors": "金丸祐基"
+  },
+  "line": {
+   "url": "https://manga.line.me/title/S113374",
+   "title": "夫婦以上、恋人未満。【タテスク】",
+   "authors": ""
+  }
+ },
+ "w6a48bc02": {
+  "_line2": 1
+ },
+ "w8f1326bd": {
+  "_line2": 1
+ },
+ "wc6205a10": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/203178",
+   "title": "モンスターの肉を食っていたら王位に就いた件",
+   "authors": "鈴羅木かりん/駄犬/芝"
+  }
+ },
+ "w06d0dbb8": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/171078",
+   "title": "皇帝の薬膳妃",
+   "authors": "かなたろう/尾道理子/名司生"
+  }
+ },
+ "wea54ce03": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/272919",
+   "title": "とある科学の一方通行",
+   "authors": "鎌池和馬/山路新/はいむらきよたか"
+  }
+ },
+ "wb03fa5c2": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/121994",
+   "title": "東京レイヴンズ",
+   "authors": "あざの耕平/鈴見敦/すみ兵"
+  }
+ },
+ "wfc20e463": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/134109",
+   "title": "終末なにしてますか? 忙しいですか? 救ってもらっていいですか?",
+   "authors": "せうかなめ/枯野瑛/ue"
+  },
+  "line": {
+   "url": "https://manga.line.me/book/product_list?product_id=E397411",
+   "title": "終末なにしてますか？ 忙しいですか？ 救ってもらっていいですか？",
+   "authors": ""
+  }
+ },
+ "w218740d0": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/137135",
+   "title": "幼なじみが絶対に負けないラブコメ",
+   "authors": "井冬良/二丸修一/しぐれうい"
+  },
+  "line": {
+   "url": "https://manga.line.me/title/S163653",
+   "title": "幼なじみが絶対に負けないラブコメ【タテスク】",
+   "authors": ""
+  }
+ },
+ "wfb3b7a76": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/141211",
+   "title": "ウマ娘 シンデレラグレイ",
+   "authors": "久住太陽/杉浦理史/伊藤隼之介(原作:Cygames)/杉浦理史&amp;Pita"
+  }
+ },
+ "w516f21eb": {
+  "_line2": 1
+ },
+ "wc4798f29": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/156662",
+   "title": "追放された転生重騎士はゲーム知識で無双する",
+   "authors": "猫子/武六甲理衣/じゃいあん"
+  }
+ },
+ "wb711757e": {
+  "_line2": 1
+ },
+ "w94685c46": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/282600",
+   "title": "「お姉様はずるい」と奪うのなら、対価は払ってもらいます～不遇令嬢は二度目の人生を復讐と人外からの愛に生きる～",
+   "authors": "藍銅紅/朱琳/ひのえ"
+  }
+ },
+ "w481e30e9": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/252381",
+   "title": "拝啓見知らぬ旦那様、離婚していただきます 【タテスク】",
+   "authors": "紬いろと/久川航璃/あいるむ"
+  },
+  "line": {
+   "url": "https://manga.line.me/title/S159090",
+   "title": "拝啓見知らぬ旦那様、離婚していただきます 【タテスク】",
+   "authors": ""
+  }
+ },
+ "w813cb908": {
+  "_line2": 1
+ },
+ "w72e63546": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/186309",
+   "title": "ハズレ属性土魔法のせいで辺境に追放されたので、ガンガン領地開拓します!",
+   "authors": "Utah/潮ノ海月"
+  },
+  "line": {
+   "url": "https://manga.line.me/book/product_list?product_id=E759271",
+   "title": "ハズレ属性土魔法のせいで辺境に追放されたので、ガンガン領地開拓します！",
+   "authors": ""
+  }
+ },
+ "wcc225187": {
+  "_line2": 1
+ },
+ "wf78fa12d": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/160356",
+   "title": "追放された悪役令嬢は断罪を満喫する(コミック)",
+   "authors": "茶園あま/ミズメ"
+  }
+ },
+ "w2ef9095a": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/251400",
+   "title": "勇者パーティーをクビになったので故郷に帰ったら、メンバー全員がついてきたんだが",
+   "authors": "絶叫あいす。/木の芽/希"
+  }
+ },
+ "w8eddb68f": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/253959",
+   "title": "真の実力を隠していると思われてる精霊師、実はいつもめっちゃ本気で戦ってます",
+   "authors": "藤田トモヒサ/アラサム/刀彼方"
+  }
+ },
+ "webaee5b7": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/209865",
+   "title": "性別不詳VTuberたちがオフ会したら俺以外全員女子だった",
+   "authors": "芦の木あい/最宮みはや/あやみ"
+  }
+ },
+ "wa09e0504": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/188735",
+   "title": "俺だけレベルアップな件",
+   "authors": "DUBU(REDICESTUDIO)/Chugong/h-goon"
+  },
+  "line": {
+   "url": "https://manga.line.me/title/S141473",
+   "title": "俺だけレベルアップな件",
+   "authors": ""
+  }
+ },
+ "w5bec01ac": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/146626",
+   "title": "勇者パーティーにかわいい子がいたので、告白してみた。(コミック)",
+   "authors": "海李/水星"
+  }
+ },
+ "wf44e9139": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/230022",
+   "title": "元夫と愛人の子どもに転生したので、今日から復讐始めます",
+   "authors": "yueguanri/fred/mio/二七/横山すじこ"
+  },
+  "line": {
+   "url": "https://manga.line.me/title/S155962",
+   "title": "元夫と愛人の子どもに転生したので、今日から復讐始めます【タテヨミ】",
+   "authors": ""
+  }
+ },
+ "we3ba2701": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/228450",
+   "title": "友達の妹に懐かれてしまった",
+   "authors": "しち"
+  }
+ },
+ "wb279fd0f": {
+  "_line2": 1
+ },
+ "w796af0a8": {
+  "_line2": 1
+ },
+ "w46a90dca": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/237062",
+   "title": "ギルドを追放されたけどもふもふ神獣に授かった神スキル【ランダム錬金】で最強のギルドを作って無双します",
+   "authors": "すかいふぁーむ/てんたし/峰博士"
+  }
+ },
+ "w6a33e36e": {
+  "_line2": 1,
+  "cmoa": {
+   "url": "https://www.cmoa.jp/title/338348/",
+   "title": "高嶺と鬼は隠したい！【合本版】",
+   "authors": "七篠ユリ"
+  }
+ },
+ "w8fe2bde1": {
+  "_line2": 1
+ },
+ "wbbbcc89c": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/304375",
+   "title": "さようなら、私の冷遇生活 ～パーティーで声をかけてきたのがヤバい男だった件～",
+   "authors": "片桐いくみ/頼爾"
+  }
+ },
+ "wecf840e6": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/214388",
+   "title": "みーちゃんは飼われたい",
+   "authors": "高瀬わか"
+  }
+ },
+ "w5a38ac68": {
+  "_line2": 1
+ },
+ "w2d928401": {
+  "_line2": 1
+ },
+ "w403a5f88": {
+  "_line2": 1
+ },
+ "wbc3ad8a6": {
+  "_line2": 1
+ },
+ "wb1be413b": {
+  "_line2": 1,
+  "mecha": {
+   "url": "https://mechacomic.jp/books/190583",
+   "title": "社畜ですが、種族進化して最強へと至ります",
+   "authors": "力水/餅西うまし/かる"
+  },
+  "line": {
+   "url": "https://manga.line.me/book/product_list?product_id=E829189",
+   "title": "社畜ですが、種族進化して最強へと至ります",
+   "authors": ""
+  }
+ }
 }
