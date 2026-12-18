@@ -52,7 +52,7 @@ def mixcard(p, rel=""):
 KNAME = {2: "2つ", 3: "3つ", 4: "4つ"}
 
 # ---------- 読める場所 ----------
-READ = [("manga.line.me", "LINEマンガ"), ("piccoma.com", "ピッコマ"), ("manga-up.com", "マンガUP!"), ("manga-bang.com", "マンガBANG"),
+READ = [("cmoa.jp", "コミックシーモア"), ("mechacomic.jp", "めちゃコミック"), ("manga.line.me", "LINEマンガ"), ("piccoma.com", "ピッコマ"), ("manga-up.com", "マンガUP!"), ("manga-bang.com", "マンガBANG"),
         ("tonarinoyj.jp", "となりのヤングジャンプ"), ("to-corona-ex.com", "コロナEX"),
         ("comic-walker.com", "カドコミ"), ("magcomi.com", "マグコミ"), ("firecross.jp", "ファイアCROSS"), ("comicpash.jp", "コミックPASH!"),
         ("championcross.jp", "チャンピオンクロス"), ("youngchampion.jp", "ヤングチャンピオン"), ("mangahot.jp", "マンガほっと"), ("ganganonline.com", "ガンガンONLINE"),
@@ -69,9 +69,12 @@ def amazon(q):
 def rakuten(q):
     s = "https://books.rakuten.co.jp/search?sitem=" + urllib.parse.quote(q) + "&g=101"
     return "https://hb.afl.rakuten.co.jp/hgc/" + S["rakuten_affiliate_id"] + "/?pc=" + urllib.parse.quote(s, safe="") if S.get("rakuten_affiliate_id") else s
+STORES = json.load(open(os.path.join(ROOT, "data", "stores.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data", "stores.json")) else {}
 def read_box(w):
     read, pub, seen = [], [], set()
-    for u in w["links"]:
+    # 2026-12-18 本人「一箇所だけなの？他でも読めるよね？追加して」: tools_stores.py が題名と作者を照合できた店（data/stores.json）も並べる
+    more = [v["url"] for k, v in sorted(STORES.get(w["id"], {}).items(), key=lambda kv: ("line", "cmoa", "mecha").index(kv[0]) if kv[0] in ("line", "cmoa", "mecha") else 9)]
+    for u in list(w["links"]) + more:
         host = urllib.parse.urlparse(u).netloc
         r = next((n for d, n in READ if host.endswith(d)), None)
         p = next((n for d, n in PUB if host.endswith(d)), None)
