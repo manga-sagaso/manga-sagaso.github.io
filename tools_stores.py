@@ -20,6 +20,13 @@ def get(url):
     except Exception:
         return ""
 def txt(h): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip()
+def sub_ok(short, cand):
+    """cand が「short＋副題」の形か。続きが ～ ― （ 【 @ で始まる時だけ（「カラー版」や別シリーズ名は通さない）"""
+    c = unicodedata.normalize("NFKC", VAR.sub("", unicodedata.normalize("NFKC", cand))).strip()
+    sh = unicodedata.normalize("NFKC", short).strip()
+    if not c.startswith(sh): return False
+    rest = c[len(sh):].lstrip()
+    return rest == "" or rest[0] in "~〜―-‐－(【@[<"
 def auth_tokens(a):
     a = unicodedata.normalize("NFKC", a or "")
     a = re.sub(r"[（(][^）)]*[）)]", " ", a)
@@ -42,7 +49,7 @@ def pick(w, cands):
     if len(sk) >= 5:
         for c in ok:
             ck = base(c[0])
-            if ck.startswith(sk) or base(w["title"]).startswith(ck) and len(ck) >= 5: return c
+            if sub_ok(w["short"], c[0]) or (base(w["title"]).startswith(ck) and len(ck) >= 5 and ck.startswith(sk)): return c
     return None
 def cmoa(w):
     h = get("https://www.cmoa.jp/search/result/?header_word=" + urllib.parse.quote(w["short"]))
@@ -75,24 +82,38 @@ def line(w):
     h = get("https://manga.line.me/search_product/list?word=" + urllib.parse.quote(w["short"]))
     keys = {nz(w["short"]), nz(w["title"])}
     seen, tried = set(), 0
-    for m in re.finditer(r'<a href="(/(?:book/product_list|product/periodic)\?[^"]+)" title="\[([^"]*)\]"', h):
-        k2 = base(m.group(2))
-        if nz(m.group(2)) not in keys and not (len(base(w['short'])) >= 5 and (k2.startswith(base(w['short'])) or base(w['title']).startswith(k2) and len(k2) >= 5)): continue
+    for b in h.split('<li class="mdCMN07Li">')[1:]:
+        b = b.split("</li>")[0]
+        m = re.search(r'<a\s+href="(/(?:title/[A-Za-z0-9]+|book/product_list\?[^"]+|product/periodic\?[^"]+))"', b)
+        tt = re.search(r'class="mdCMN07Ttl">(.*?)</span>', b, re.S)
+        if not (m and tt): continue
+        name = txt(tt.group(1)); rest = txt(b)
+        if "小説" in rest or "ライトノベル" in rest: continue
+        if nz(name) not in keys and not (len(base(w["short"])) >= 5 and sub_ok(w["short"], name)): continue
         url = "https://manga.line.me" + m.group(1).replace("&amp;", "&")
         if url in seen or tried >= 3: continue
         seen.add(url); tried += 1
         time.sleep(1)
         p = get(url)
-        if "小説" in (re.search(r"<title>(.*?)</title>", p, re.S) or [None, ""])[1]: continue
-        if same_author(w, txt(p)[:6000]):
-            return (m.group(2), "", url)
+        if same_author(w, txt(p)):
+            return (name, "", url)
     return None
 def main():
     ws = json.load(open(os.path.join(ROOT, "data", "works.json"), encoding="utf-8"))
     out = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     for i, w in enumerate(ws):
-        if w["id"] in out: continue
-        rec = {}
+        hosts0 = " ".join(w["links"])
+        if w["id"] in out:
+            # LINEマンガだけ、照合のやり直し（最初の版は検索結果を読めていなかった）
+            if "manga.line.me" not in hosts0 and "line" not in out[w["id"]] and not out[w["id"]].get("_line2"):
+                try: c = line(w)
+                except Exception: c = None
+                if c: out[w["id"]]["line"] = {"url": c[2], "title": c[0], "authors": c[1]}
+                out[w["id"]]["_line2"] = 1
+                json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                print(i + 1, len(ws), w["short"][:24], "line:", bool(c), flush=True); time.sleep(1.2)
+            continue
+        rec = {"_line2": 1}
         hosts = " ".join(w["links"])
         for name, fn, host in (("cmoa", cmoa, "cmoa.jp"), ("mecha", mecha, "mechacomic.jp"), ("line", line, "manga.line.me")):
             if host in hosts: continue

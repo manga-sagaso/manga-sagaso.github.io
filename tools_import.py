@@ -21,5 +21,15 @@ for r in rows:
                 "links": [u.strip() for u in r["公式ページ"].split(",") if u.strip()]})
 miss = [w[0] for w in T["works"] if w[0] not in used]
 assert not miss, miss
+# 2026-12-18 本人「僕の知らない漫画も追加して」: 履歴に無い作品は data/extra_works.json から足す
+# （配信ストアの公式ランキングに載っていた作品。店の公式ページの題名・作者・紹介文がもと。「読んだ漫画ノート」には入れない）
+EP = os.path.join(ROOT, "data", "extra_works.json")
+if os.path.exists(EP):
+    ids = {w["id"] for w in out}; shorts = {w["short"] for w in out}
+    for w in json.load(open(EP, encoding="utf-8")):
+        bad = [t for t in w["tags"] if t not in T["tag_slugs"]]
+        assert not bad, (w["short"], bad)
+        if w["id"] in ids or w["short"] in shorts: continue
+        out.append(w); ids.add(w["id"]); shorts.add(w["short"])
 json.dump(out, open(os.path.join(ROOT, "data", "works.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("works:", len(out))

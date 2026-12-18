@@ -73,7 +73,7 @@ STORES = json.load(open(os.path.join(ROOT, "data", "stores.json"), encoding="utf
 def read_box(w):
     read, pub, seen = [], [], set()
     # 2026-12-18 本人「一箇所だけなの？他でも読めるよね？追加して」: tools_stores.py が題名と作者を照合できた店（data/stores.json）も並べる
-    more = [v["url"] for k, v in sorted(STORES.get(w["id"], {}).items(), key=lambda kv: ("line", "cmoa", "mecha").index(kv[0]) if kv[0] in ("line", "cmoa", "mecha") else 9)]
+    more = [v["url"] for k, v in sorted(((k, v) for k, v in STORES.get(w["id"], {}).items() if isinstance(v, dict)), key=lambda kv: ("line", "cmoa", "mecha").index(kv[0]) if kv[0] in ("line", "cmoa", "mecha") else 9)]
     for u in list(w["links"]) + more:
         host = urllib.parse.urlparse(u).netloc
         r = next((n for d, n in READ if host.endswith(d)), None)
